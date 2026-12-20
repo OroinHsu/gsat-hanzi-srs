@@ -1,0 +1,1157 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>學測國文 形・音・義專攻｜GSAT 30天遺忘曲線複習工具</title>
+  <style>
+    :root {
+      --bg-page: #0b1120;
+      --bg-card: #111827;
+      --bg-elevated: #182235;
+      --bg-hover: #1e293b;
+      --border: #1f2937;
+      --border-strong: #334155;
+      --text-primary: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --accent: #3b82f6;
+      --accent-hover: #2563eb;
+      --accent-soft: rgba(59, 130, 246, 0.14);
+      --accent-glow: 0 0 0 1px #3b82f6, 0 0 20px rgba(59, 130, 246, 0.25);
+      --highlight-bg: rgba(59, 130, 246, 0.18);
+      --highlight-text: #60a5fa;
+      --success: #10b981;
+      --success-bg: rgba(16, 185, 129, 0.14);
+      --danger: #ef4444;
+      --danger-bg: rgba(239, 68, 68, 0.14);
+      --danger-btn: #7f1d1d;
+      --danger-btn-hover: #991b1b;
+      --warning: #f59e0b;
+      --warning-bg: rgba(245, 158, 11, 0.14);
+      --purple: #a855f7;
+      --purple-bg: rgba(168, 85, 247, 0.14);
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --kbd-bg: #0f172a;
+      --kbd-border: #334155;
+    }
+
+    html[data-theme="light"] {
+      --bg-page: #f1f5f9;
+      --bg-card: #ffffff;
+      --bg-elevated: #f8fafc;
+      --bg-hover: #f1f5f9;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --accent-soft: rgba(37, 99, 235, 0.1);
+      --accent-glow: 0 0 0 1.5px #2563eb, 0 8px 20px rgba(37, 99, 235, 0.15);
+      --highlight-bg: rgba(37, 99, 235, 0.12);
+      --highlight-text: #1d4ed8;
+      --success: #059669;
+      --success-bg: rgba(5, 150, 105, 0.12);
+      --danger: #dc2626;
+      --danger-bg: rgba(220, 38, 38, 0.1);
+      --danger-btn: #b91c1c;
+      --danger-btn-hover: #991b1b;
+      --warning: #d97706;
+      --warning-bg: rgba(217, 119, 6, 0.12);
+      --purple: #7e22ce;
+      --purple-bg: rgba(126, 34, 206, 0.1);
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+      --kbd-bg: #e2e8f0;
+      --kbd-border: #cbd5e1;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", sans-serif;
+      background: var(--bg-page);
+      color: var(--text-primary);
+      min-height: 100vh;
+      line-height: 1.6;
+      display: flex;
+      flex-direction: column;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 18px 20px 80px;
+      flex: 1;
+    }
+
+    /* Navbar */
+    .navbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 18px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-badge {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 13px;
+      letter-spacing: 0.5px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 14px rgba(59, 130, 246, 0.35);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+    }
+
+    .brand-sub {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pill-tabs {
+      display: flex;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      padding: 4px;
+      border-radius: 999px;
+      gap: 4px;
+    }
+
+    .tab-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      padding: 7px 15px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .tab-btn:hover { color: var(--text-primary); }
+
+    .tab-btn.active {
+      background: var(--accent);
+      color: #ffffff;
+      box-shadow: 0 2px 10px rgba(59, 130, 246, 0.35);
+    }
+
+    .theme-btn {
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-primary);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.18s ease;
+    }
+
+    .theme-btn:hover { border-color: var(--accent); }
+
+    /* Mode Cards */
+    .mode-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .mode-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 15px 16px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      transition: all 0.2s ease;
+      text-align: left;
+    }
+
+    .mode-card:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-1px);
+    }
+
+    .mode-card.active {
+      border-color: var(--accent);
+      box-shadow: var(--accent-glow);
+      background: linear-gradient(180deg, var(--accent-soft), var(--bg-card));
+    }
+
+    .mode-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 3px;
+    }
+
+    .mode-sub {
+      font-size: 12px;
+      color: var(--text-secondary);
+      line-height: 1.4;
+    }
+
+    .mode-pill {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      color: var(--highlight-text);
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* Status Dashboard */
+    .dashboard {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin-bottom: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .dash-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .stat-pills {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .stat-pill {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      color: var(--text-secondary);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .stat-pill strong {
+      color: var(--text-primary);
+      font-weight: 700;
+    }
+
+    .stat-pill.due strong { color: var(--warning); }
+    .stat-pill.new strong { color: var(--highlight-text); }
+    .stat-pill.done strong { color: var(--success); }
+
+    .controls-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      width: 100%;
+    }
+
+    select, input[type="text"], textarea {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      color: var(--text-primary);
+      border-radius: var(--radius-sm);
+      padding: 7px 12px;
+      font-size: 13.5px;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+
+    select:focus, input[type="text"]:focus, textarea:focus {
+      border-color: var(--accent);
+    }
+
+    .toggle-star-btn {
+      border: 1px solid var(--border-strong);
+      background: var(--bg-elevated);
+      color: var(--text-secondary);
+      padding: 7px 13px;
+      border-radius: var(--radius-sm);
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .toggle-star-btn.active {
+      background: var(--warning-bg);
+      border-color: var(--warning);
+      color: var(--warning);
+    }
+
+    .pace-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-left: auto;
+      font-size: 13px;
+      color: var(--text-secondary);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      padding: 5px 12px;
+      border-radius: var(--radius-sm);
+    }
+
+    .pace-wrap input[type="range"] {
+      width: 110px;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .pace-val {
+      font-weight: 700;
+      color: var(--highlight-text);
+      min-width: 42px;
+      text-align: right;
+    }
+
+    /* Quiz Card */
+    .quiz-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px 28px;
+      box-shadow: var(--shadow);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 22px;
+    }
+
+    .badges {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+    }
+
+    .badge-type-音 { background: var(--accent-soft); color: var(--highlight-text); border-color: rgba(59,130,246,0.3); }
+    .badge-type-形 { background: var(--purple-bg); color: var(--purple); border-color: rgba(168,85,247,0.3); }
+    .badge-type-義 { background: var(--success-bg); color: var(--success); border-color: rgba(16,185,129,0.3); }
+    .badge-tag { background: var(--bg-elevated); color: var(--text-secondary); border-color: var(--border-strong); }
+    .badge-status { background: var(--warning-bg); color: var(--warning); }
+    .badge-bank { background: var(--bg-elevated); color: var(--text-muted); border-color: var(--border); }
+
+    .card-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .action-btn {
+      border: 1px solid var(--border-strong);
+      background: var(--bg-elevated);
+      color: var(--text-secondary);
+      padding: 6px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .action-btn:hover { border-color: var(--accent); color: var(--text-primary); }
+    .action-btn.starred { background: var(--warning-bg); border-color: var(--warning); color: var(--warning); }
+    .action-btn.mastered-btn:hover { border-color: var(--success); color: var(--success); }
+
+    .question-area {
+      text-align: center;
+      padding: 16px 10px 26px;
+    }
+
+    .question-hint {
+      font-size: 14px;
+      color: var(--text-secondary);
+      margin-bottom: 12px;
+    }
+
+    .question-stem {
+      font-size: clamp(28px, 4.5vw, 42px);
+      font-weight: 800;
+      letter-spacing: 2px;
+      line-height: 1.45;
+      color: var(--text-primary);
+    }
+
+    .target-hl {
+      color: var(--highlight-text);
+      background: var(--highlight-bg);
+      padding: 2px 8px;
+      border-radius: 10px;
+      margin: 0 2px;
+      display: inline-block;
+    }
+
+    /* Options 2x2 */
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .option-btn {
+      background: var(--bg-elevated);
+      border: 1.5px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      color: var(--text-primary);
+      font-size: 18px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-align: left;
+      transition: all 0.16s ease;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--accent);
+      background: var(--bg-hover);
+      transform: translateY(-1px);
+    }
+
+    .option-btn:disabled { cursor: default; }
+
+    .option-btn.correct {
+      border-color: var(--success);
+      background: var(--success-bg);
+      color: var(--text-primary);
+    }
+
+    .option-btn.wrong {
+      border-color: var(--danger);
+      background: var(--danger-bg);
+      color: var(--text-primary);
+    }
+
+    .kbd {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 26px;
+      height: 26px;
+      padding: 0 6px;
+      font-size: 12px;
+      font-weight: 700;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      background: var(--kbd-bg);
+      border: 1px solid var(--kbd-border);
+      border-radius: 6px;
+      color: var(--text-secondary);
+      flex-shrink: 0;
+    }
+
+    .dont-know-wrap {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 6px;
+    }
+
+    .dont-know-btn {
+      background: var(--danger-btn);
+      color: #fee2e2;
+      border: 1px solid rgba(239, 68, 68, 0.45);
+      padding: 10px 22px;
+      border-radius: var(--radius-sm);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      transition: background 0.15s;
+    }
+
+    .dont-know-btn:hover:not(:disabled) { background: var(--danger-btn-hover); }
+    .dont-know-btn:disabled { opacity: 0.45; cursor: default; }
+    .dont-know-btn .kbd { background: rgba(0,0,0,0.3); border-color: rgba(255,255,255,0.2); color: #fecaca; }
+
+    /* Reveal Section */
+    .reveal-box {
+      margin-top: 22px;
+      padding-top: 22px;
+      border-top: 1px solid var(--border);
+      display: none;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .reveal-box.show { display: block; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .explain-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      border-left: 4px solid var(--accent);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      margin-bottom: 18px;
+    }
+
+    .explain-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--highlight-text);
+    }
+
+    .explain-body {
+      font-size: 15px;
+      color: var(--text-primary);
+      line-height: 1.75;
+    }
+
+    .sync-notice {
+      font-size: 12.5px;
+      color: var(--warning);
+      background: var(--warning-bg);
+      padding: 6px 12px;
+      border-radius: 6px;
+      margin-bottom: 14px;
+      display: none;
+    }
+
+    .sync-notice.show { display: block; }
+
+    .sm2-label {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-bottom: 10px;
+      font-weight: 600;
+    }
+
+    .sm2-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .sm2-btn {
+      border: 1px solid var(--border-strong);
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+      padding: 10px 10px;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      transition: all 0.15s;
+    }
+
+    .sm2-btn:hover { transform: translateY(-1px); }
+    .sm2-btn.q-btn:hover, .sm2-btn.q-btn.selected { border-color: var(--danger); background: var(--danger-bg); }
+    .sm2-btn.w-btn:hover, .sm2-btn.w-btn.selected { border-color: var(--warning); background: var(--warning-bg); }
+    .sm2-btn.e-btn:hover, .sm2-btn.e-btn.selected { border-color: var(--accent); background: var(--accent-soft); }
+    .sm2-btn.r-btn:hover, .sm2-btn.r-btn.selected { border-color: var(--success); background: var(--success-bg); }
+
+    .sm2-sub { font-size: 11.5px; color: var(--text-secondary); font-weight: 500; }
+
+    .next-wrap {
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .next-btn {
+      background: var(--accent);
+      color: #ffffff;
+      border: none;
+      padding: 12px 26px;
+      border-radius: var(--radius-sm);
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 4px 14px rgba(59, 130, 246, 0.35);
+      transition: background 0.15s;
+    }
+
+    .next-btn:hover { background: var(--accent-hover); }
+    .next-btn .kbd { background: rgba(255,255,255,0.2); border-color: rgba(255,255,255,0.3); color: #ffffff; }
+
+    /* Empty State */
+    .empty-state {
+      text-align: center;
+      padding: 48px 20px;
+      color: var(--text-secondary);
+    }
+
+    .empty-state h3 { color: var(--text-primary); margin-bottom: 8px; }
+
+    /* Views */
+    .view-section { display: none; }
+    .view-section.active { display: block; }
+
+    /* Overview Tab */
+    .toolbar {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      padding: 14px;
+      border-radius: var(--radius-md);
+    }
+
+    .toolbar input[type="text"] { flex: 1; min-width: 220px; }
+
+    .list-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .bank-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .bank-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      align-items: flex-start;
+    }
+
+    .bank-item.is-mastered { opacity: 0.65; }
+
+    .bank-item-main { flex: 1; }
+    .bank-item-head {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+
+    .bank-item-stem {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .bank-item-ans {
+      font-size: 14px;
+      color: var(--success);
+      font-weight: 700;
+    }
+
+    .bank-item-note {
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    .bank-item-ops {
+      display: flex;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .pagination {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    /* Import & Backup Tab */
+    .panel-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 18px;
+    }
+
+    .panel-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px 22px;
+    }
+
+    .panel-card h3 {
+      font-size: 16px;
+      margin-bottom: 8px;
+      color: var(--text-primary);
+    }
+
+    .panel-desc {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-bottom: 14px;
+      line-height: 1.6;
+    }
+
+    .code-sample {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      color: var(--highlight-text);
+      overflow-x: auto;
+      margin-bottom: 14px;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+      border: none;
+      padding: 9px 16px;
+      border-radius: var(--radius-sm);
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-primary:hover { background: var(--accent-hover); }
+
+    .btn-secondary {
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+      border: 1px solid var(--border-strong);
+      padding: 9px 16px;
+      border-radius: var(--radius-sm);
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-secondary:hover { border-color: var(--accent); }
+
+    .btn-danger {
+      background: var(--danger-bg);
+      color: var(--danger);
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      padding: 9px 16px;
+      border-radius: var(--radius-sm);
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+
+    /* Footer Shortcut Bar */
+    .shortcut-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--bg-card);
+      border-top: 1px solid var(--border);
+      padding: 9px 16px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      z-index: 50;
+    }
+
+    .shortcut-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .toast {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+      border: 1px solid var(--accent);
+      padding: 11px 16px;
+      border-radius: var(--radius-sm);
+      font-size: 13.5px;
+      font-weight: 600;
+      box-shadow: var(--shadow);
+      z-index: 100;
+      opacity: 0;
+      transform: translateY(-10px);
+      pointer-events: none;
+      transition: all 0.22s ease;
+    }
+
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 860px) {
+      .mode-grid { grid-template-columns: 1fr; }
+      .panel-grid { grid-template-columns: 1fr; }
+      .sm2-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 600px) {
+      .options-grid { grid-template-columns: 1fr; }
+      .quiz-card { padding: 18px 16px; }
+      .pace-wrap { margin-left: 0; width: 100%; justify-content: space-between; }
+      .shortcut-bar { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Top Navbar -->
+    <header class="navbar">
+      <div class="brand">
+        <div class="brand-badge">GSAT</div>
+        <div>
+          <div class="brand-title">學測國文 形・音・義專攻</div>
+          <div class="brand-sub">考前 30 天動態遺忘曲線・支援萬字離線擴充</div>
+        </div>
+      </div>
+      <div class="nav-actions">
+        <div class="pill-tabs" role="tablist">
+          <button class="tab-btn active" data-tab="quiz">測驗專攻</button>
+          <button class="tab-btn" data-tab="overview">題庫總覽</button>
+          <button class="tab-btn" data-tab="import">匯入與備份</button>
+        </div>
+        <button class="theme-btn" id="themeToggle" title="切換亮暗主題">🌙 暗色</button>
+      </div>
+    </header>
+
+    <!-- 3-Column Mode Switch Cards -->
+    <section class="mode-grid" aria-label="題庫模式切換">
+      <button class="mode-card active" data-mode="A">
+        <div>
+          <div class="mode-title">模式 A｜精華必考庫</div>
+          <div class="mode-sub">大考高頻必考，嚴格遺忘曲線排程</div>
+        </div>
+        <span class="mode-pill" id="countModeA">0 題</span>
+      </button>
+      <button class="mode-card" data-mode="B">
+        <div>
+          <div class="mode-title">模式 B｜大範圍盲測庫</div>
+          <div class="mode-sub">跨範圍全隨機，錯題自動連動 A</div>
+        </div>
+        <span class="mode-pill" id="countModeB">0 題</span>
+      </button>
+      <button class="mode-card" data-mode="AB">
+        <div>
+          <div class="mode-title">模式 A+B｜黃金比例混抽</div>
+          <div class="mode-sub">70% 精華遺忘曲線 + 30% 大範圍盲測</div>
+        </div>
+        <span class="mode-pill">70/30</span>
+      </button>
+    </section>
+
+    <!-- Status Dashboard -->
+    <section class="dashboard">
+      <div class="dash-row">
+        <div class="stat-pills">
+          <span class="stat-pill due">待複習 <strong id="statDue">0</strong></span>
+          <span class="stat-pill new">未測新字 <strong id="statNew">0</strong></span>
+          <span class="stat-pill done">今日完成 <strong id="statToday">0</strong></span>
+          <span class="stat-pill">正確率 <strong id="statAcc">--</strong></span>
+        </div>
+      </div>
+      <div class="dash-row">
+        <div class="controls-group">
+          <select id="typeFilter" aria-label="題型篩選">
+            <option value="ALL">綜合混測（形・音・義）</option>
+            <option value="字音">只測字音</option>
+            <option value="字形">只測字形</option>
+            <option value="字義">只測字義</option>
+          </select>
+          <button class="toggle-star-btn" id="starOnlyBtn">★ 只考錯題/星號</button>
+          <div class="pace-wrap">
+            <span>節奏</span>
+            <input type="range" id="paceSlider" min="0.70" max="1.30" step="0.05" value="1.00" />
+            <span class="pace-val" id="paceVal">1.00x</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 1: Quiz View -->
+    <main id="view-quiz" class="view-section active">
+      <div class="quiz-card" id="quizCard">
+        <div class="card-top">
+          <div class="badges" id="quizBadges"></div>
+          <div class="card-actions">
+            <button class="action-btn" id="btnStar">☆ 星號</button>
+            <button class="action-btn mastered-btn" id="btnMaster">✓ 剔除已會</button>
+          </div>
+        </div>
+
+        <div class="question-area">
+          <div class="question-hint" id="questionHint"></div>
+          <div class="question-stem" id="questionStem"></div>
+        </div>
+
+        <div class="options-grid" id="optionsGrid"></div>
+
+        <div class="dont-know-wrap">
+          <button class="dont-know-btn" id="btnDontKnow">
+            直接不會（秒看答案） <span class="kbd">0</span> <span class="kbd">X</span>
+          </button>
+        </div>
+
+        <div class="reveal-box" id="revealBox">
+          <div class="sync-notice" id="syncNotice">⚡ 此題原屬「模式 B 盲測庫」，已自動連動收錄至「模式 A 精華必考庫」並啟動遺忘曲線排程！</div>
+          <div class="explain-card">
+            <div class="explain-header">
+              <span>大考考點解析</span>
+              <span id="explainAnswerTag"></span>
+            </div>
+            <div class="explain-body" id="explainBody"></div>
+          </div>
+
+          <div class="sm2-label">考前 30 天遺忘曲線熟練度回饋（快捷鍵 Q / W / E / R）：</div>
+          <div class="sm2-grid">
+            <button class="sm2-btn q-btn" data-grade="0">
+              <span><span class="kbd">Q</span> 答錯重置</span>
+              <span class="sm2-sub">當日重測</span>
+            </button>
+            <button class="sm2-btn w-btn" data-grade="1">
+              <span><span class="kbd">W</span> 吃力</span>
+              <span class="sm2-sub" id="intW">間隔 × 1.2</span>
+            </button>
+            <button class="sm2-btn e-btn" data-grade="2">
+              <span><span class="kbd">E</span> 順利</span>
+              <span class="sm2-sub" id="intE">標準 SM-2</span>
+            </button>
+            <button class="sm2-btn r-btn" data-grade="3">
+              <span><span class="kbd">R</span> 秒殺</span>
+              <span class="sm2-sub" id="intR">大幅拉長</span>
+            </button>
+          </div>
+
+          <div class="next-wrap">
+            <button class="next-btn" id="btnNext">下一題 <span class="kbd">Enter</span></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="quiz-card empty-state" id="emptyQuiz" style="display:none;">
+        <h3>目前篩選條件下沒有可測驗的題目</h3>
+        <p>請嘗試關閉「★ 只考錯題/星號」、切換題型篩選，或到「題庫總覽」還原已剔除的題目。</p>
+      </div>
+    </main>
+
+    <!-- TAB 2: Overview View -->
+    <section id="view-overview" class="view-section">
+      <div class="toolbar">
+        <input type="text" id="searchInput" placeholder="搜尋詞語、目標字、答案或考點解析..." />
+        <select id="ovTypeFilter">
+          <option value="ALL">全部題型</option>
+          <option value="字音">字音</option>
+          <option value="字形">字形</option>
+          <option value="字義">字義</option>
+        </select>
+        <select id="ovBankFilter">
+          <option value="ALL">全部題庫</option>
+          <option value="A">模式 A 精華庫</option>
+          <option value="B">模式 B 盲測庫</option>
+        </select>
+        <select id="ovStatusFilter">
+          <option value="ALL">全部狀態</option>
+          <option value="STAR">錯題 / 星號</option>
+          <option value="MASTERED">已剔除已會</option>
+        </select>
+      </div>
+      <div class="list-meta">
+        <span id="ovCountText">共 0 筆題目</span>
+        <span id="ovPageText">第 1 / 1 頁</span>
+      </div>
+      <div class="bank-list" id="bankList"></div>
+      <div class="pagination" id="pagination"></div>
+    </section>
+
+    <!-- TAB 3: Import & Backup View -->
+    <section id="view-import" class="view-section">
+      <div class="panel-grid">
+        <div class="panel-card">
+          <h3>批次 CSV / TXT 匯入（支援萬字擴充）</h3>
+          <p class="panel-desc">自動兼容逗號 <code>,</code> 或 Tab 分隔符號，支援標準 CSV 雙引號格式。每行一題，欄位順序如下：</p>
+          <div class="code-sample">題型,題目詞語,目標字,正解,干擾選項1,干擾選項2,干擾選項3,考點標籤,解析筆記</div>
+
+          <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-bottom:12px;">
+            <label style="font-size:13.5px; color:var(--text-secondary);">匯入目標：</label>
+            <select id="importTargetBank">
+              <option value="A">模式 A｜精華必考庫</option>
+              <option value="B">模式 B｜大範圍盲測庫</option>
+            </select>
+            <input type="file" id="csvFileInput" accept=".csv,.txt" style="font-size:13px; color:var(--text-secondary);" />
+          </div>
+
+          <textarea id="csvPasteArea" rows="6" style="width:100%; resize:vertical;" placeholder="可直接貼上 CSV 或 Excel 複製的 Tab 分隔內容...
+例如：字音,「怙」惡不悛,怙,ㄏㄨˋ,ㄍㄨˇ,ㄍㄨˋ,ㄎㄨˋ,一字多音,「怙」音ㄏㄨˋ，意為依仗、憑藉。"></textarea>
+
+          <div class="btn-row">
+            <button class="btn-primary" id="btnImportPaste">匯入文字框內容</button>
+            <button class="btn-secondary" id="btnDownloadTemplate">📥 下載標準 CSV 範例範本</button>
+          </div>
+        </div>
+
+        <div class="panel-card">
+          <h3>本機永久存檔與進度備份</h3>
+          <p class="panel-desc">所有題庫、星號錯題、剔除狀態與遺忘曲線排程皆自動儲存於瀏覽器 <strong>IndexedDB</strong>（無 5MB 容量上限，支援萬筆題庫離線使用）。</p>
+          <div class="btn-row" style="flex-direction:column;">
+            <button class="btn-primary" id="btnExportJson">匯出進度備份檔（JSON）</button>
+            <label class="btn-secondary" style="text-align:center; cursor:pointer;">
+              還原備份檔（JSON）
+              <input type="file" id="jsonRestoreInput" accept=".json" style="display:none;" />
+            </label>
+            <button class="btn-danger" id="btnResetAll">重置學習進度（保留題庫）</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Footer Shortcut Bar -->
+  <footer class="shortcut-bar">
+    <span class="shortcut-item"><span class="kbd">1</span><span class="kbd">2</span><span class="kbd">3</span><span class="kbd">4</span> 選答案</span>
+    <span class="shortcut-item"><span class="kbd">0</span> / <span class="kbd">X</span> 直接不會</span>
+    <span class="shortcut-item"><span class="kbd">Enter</span> 下一題</span>
+    <span class="shortcut-item"><span class="kbd">S</span> 星號標記</span>
+    <span class="shortcut-item"><span class="kbd">Q</span><span class="kbd">W</span><span class="kbd">E</span><span class="kbd">R</span> 遺忘曲線回饋</span>
+  </footer>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    (() => {
+      // =========================================================
+      // 1. 內建 90 題台灣學測國文高頻精選題庫（A 庫 45 題、B 庫 45 題）
+      // =========================================================
+      const DEFAULT_QUESTIONS = [
+        // --- 模式 A：精華必考庫（字音 15 題）---
+        { id:"a01", bank:"A", type:"字音", stem:"「怙」惡不悛", target:"怙", answer:"ㄏㄨˋ", distractors:["ㄍㄨˇ","ㄍㄨˋ","ㄎㄨˋ"], tag:"一字多音", note:"「怙」音ㄏㄨˋ，依仗、憑藉之意；「悛」音ㄑㄩㄢ，悔改。形近字「沽」音ㄍㄨ（買賣）；「估」音ㄍㄨ。" },
+        { id:"a02", bank:"A", type:"字音", stem:"「瞠」目結舌", target:"瞠", answer:"ㄔㄥ", distractors:["ㄊㄤˊ","ㄔㄣ","ㄉㄥˋ"], tag:"易誤讀字", note:"「瞠」音ㄔㄥ，瞪大眼睛直視。切勿受右邊「堂」字影響而誤讀為ㄊㄤˊ。" },
+        { id:"a03", bank:"A", type:"字音", stem:"「稗」官野史", target:"稗", answer:"ㄅㄞˋ", distractors:["ㄅㄧˋ","ㄆㄧˊ","ㄅㄟ"], tag:"形聲誤讀", note:"「稗」音ㄅㄞˋ，原指細小的稻草，引申為微小的。形近字「裨」音ㄅㄧˋ（益處，如裨益）；「脾」音ㄆㄧˊ。" },
+        { id:"a04", bank:"A", type:"字音", stem:"「緋」聞纏身", target:"緋", answer:"ㄈㄟ", distractors:["ㄈㄟˇ","ㄆㄟˊ","ㄈㄟˋ"], tag:"聲調易錯", note:"「緋」音ㄈㄟ（陰平），深紅色。形近字「誹」音ㄈㄟˇ（誹謗）；「斐」音ㄈㄟˇ（斐然成章）。" },
+        { id:"a05", bank:"A", type:"字音", stem:"「酗」酒鬧事", target:"酗", answer:"ㄒㄩˋ", distractors:["ㄒㄩㄥ","ㄒㄩㄥˋ","ㄡˋ"], tag:"形聲誤讀", note:"「酗」音ㄒㄩˋ，沉迷於酒、酒醉發狂。常被誤讀為「凶（ㄒㄩㄥ）」。" },
+        { id:"a06", bank:"A", type:"字音", stem:"「緘」默不語", target:"緘", answer:"ㄐㄧㄢ", distractors:["ㄒㄧㄢˊ","ㄐㄧㄢˇ","ㄏㄢˊ"], tag:"易誤讀字", note:"「緘」音ㄐㄧㄢ，封閉、封口（如緘口不言）。形近字「箴」音ㄓㄣ（規勸，如箴言）。" },
+        { id:"a07", bank:"A", type:"字音", stem:"「狙」擊目標", target:"狙", answer:"ㄐㄩ", distractors:["ㄗㄨˇ","ㄐㄩˇ","ㄑㄩ"], tag:"聲調易錯", note:"「狙」音ㄐㄩ（陰平），原指獼猴，引申為暗中埋伏伺機攻擊。切勿讀作三聲ㄐㄩˇ或ㄗㄨˇ。" },
+        { id:"a08", bank:"A", type:"字音", stem:"「莘」莘學子", target:"莘", answer:"ㄕㄣ", distractors:["ㄒㄧㄣ","ㄒㄧㄥ","ㄕㄥ"], tag:"大考高頻", note:"「莘莘」音ㄕㄣ ㄕㄣ，眾多的樣子。常被誤讀為「辛（ㄒㄧㄣ）」。" },
+        { id:"a09", bank:"A", type:"字音", stem:"「戛」然而止", target:"戛", answer:"ㄐㄧㄚˊ", distractors:["ㄍㄚˊ","ㄐㄧㄚˇ","ㄐㄧㄝˊ"], tag:"易誤讀字", note:"「戛」音ㄐㄧㄚˊ，象聲詞，形容聲音突然停止。亦見於「戛戛獨造」。" },
+        { id:"a10", bank:"A", type:"字音", stem:"「滂」沱大雨", target:"滂", answer:"ㄆㄤ", distractors:["ㄆㄤˊ","ㄅㄤˋ","ㄆㄤˋ"], tag:"聲調易錯", note:"「滂」音ㄆㄤ（陰平），「滂沱」形容雨下得很大、水流盛大。注意聲調為一聲。" },
+        { id:"a11", bank:"A", type:"字音", stem:"「炙」手可熱", target:"炙", answer:"ㄓˋ", distractors:["ㄓˇ","ㄐㄧㄡˇ","ㄓㄜˊ"], tag:"字音辨析", note:"「炙」音ㄓˋ，烤肉、燒烤，引申為氣焰極盛。注意上方為「肉（月）」變形，非「夕」。" },
+        { id:"a12", bank:"A", type:"字音", stem:"「舐」犢情深", target:"舐", answer:"ㄕˋ", distractors:["ㄊㄧㄢˇ","ㄉㄧˇ","ㄕˇ"], tag:"易誤讀字", note:"「舐」音ㄕˋ，用舌頭舔。比喻父母疼愛子女之深情。不可誤讀為「舔（ㄊㄧㄢˇ）」。" },
+        { id:"a13", bank:"A", type:"字音", stem:"「恪」遵遺訓", target:"恪", answer:"ㄎㄜˋ", distractors:["ㄍㄜˊ","ㄌㄨㄛˋ","ㄏㄜˋ"], tag:"形聲誤讀", note:"「恪」音ㄎㄜˋ，恭敬、謹慎（如恪守本分）。不可誤讀為「格（ㄍㄜˊ）」或「洛（ㄌㄨㄛˋ）」。" },
+        { id:"a14", bank:"A", type:"字音", stem:"「咎」由自取", target:"咎", answer:"ㄐㄧㄡˋ", distractors:["ㄐㄧㄡˇ","ㄐㄧㄡ","ㄍㄠ"], tag:"聲調易錯", note:"「咎」音ㄐㄧㄡˋ（去聲），過失、災禍。如「既往不咎」、「引咎辭職」。" },
+        { id:"a15", bank:"A", type:"字音", stem:"「雋」永深刻", target:"雋", answer:"ㄐㄩㄢˋ", distractors:["ㄐㄩㄣˋ","ㄐㄩㄢˇ","ㄗㄨㄣ"], tag:"一字多音", note:"「雋」讀ㄐㄩㄢˋ時，意為意味深長（如雋永）；讀ㄐㄩㄣˋ時，通「俊」，指才智出眾（如雋秀）。" },
+
+        // --- 模式 A：精華必考庫（字形 15 題）---
+        { id:"a16", bank:"A", type:"字形", stem:"名列前「ㄇㄠˊ」", target:"茅", answer:"茅", distractors:["矛","袤","楙"], tag:"成語典故字", note:"「名列前茅」出自《左傳》，古代行軍前哨手持「茅」草作為信號，故作「茅」，非「矛」。" },
+        { id:"a17", bank:"A", type:"字形", stem:"按「ㄅㄨˋ」就班", target:"部", answer:"部", distractors:["步","布","簿"], tag:"形似錯別字", note:"「按部就班」原指寫文章時按照「部」分結構、安排詞句班次，故作「部」，非「步」。" },
+        { id:"a18", bank:"A", type:"字形", stem:"「ㄇㄛˋ」守成規", target:"墨", answer:"墨", distractors:["默","沒","陌"], tag:"成語典故字", note:"「墨守成規」典出墨子守城，比喻固守舊法不知變通，故作「墨」，非「默」。" },
+        { id:"a19", bank:"A", type:"字形", stem:"「ㄔㄨㄢ」流不息", target:"川", answer:"川", distractors:["穿","串","湍"], tag:"同音錯別字", note:"「川流不息」形容行人、車馬等像河水（川）一樣連續不斷，故作「川」，非「穿」。" },
+        { id:"a20", bank:"A", type:"字形", stem:"「ㄗㄞˋ」接再厲", target:"再", answer:"再", distractors:["在","載","債"], tag:"成語典故字", note:"「再接再厲」原指公雞相鬥前磨礪嘴喙，比喻一次又一次努力不懈，故作「再」。" },
+        { id:"a21", bank:"A", type:"字形", stem:"不「ㄐㄧㄥˋ」而走", target:"脛", answer:"脛", distractors:["徑","逕","頸"], tag:"形似錯別字", note:"「不脛而走」的「脛（ㄐㄧㄥˋ）」指小腿，形容沒有腿卻能跑得很快，比喻消息流傳極快。" },
+        { id:"a22", bank:"A", type:"字形", stem:"「ㄆㄛˋ」不及待", target:"迫", answer:"迫", distractors:["破","魄","珀"], tag:"同音錯別字", note:"「迫不及待」指急「迫」得等不及，故作「迫」，切勿誤寫為「破」。" },
+        { id:"a23", bank:"A", type:"字形", stem:"「ㄑㄧㄥˋ」竹難書", target:"罄", answer:"罄", distractors:["磬","馨","聲"], tag:"形似錯別字", note:"「罄」下方為「缶」，意為盡、空；「磬」下方為「石」，為古代打擊樂器；「馨」下方為「香」。" },
+        { id:"a24", bank:"A", type:"字形", stem:"「ㄐㄧˊ」手問題", target:"棘", answer:"棘", distractors:["辣","刺","急"], tag:"形似錯別字", note:"「棘（ㄐㄧˊ）手」指像荊棘一樣扎手，比喻事情難辦。注意非「辣（ㄌㄚˋ）手」。" },
+        { id:"a25", bank:"A", type:"字形", stem:"「ㄔㄨˋ」類旁通", target:"觸", answer:"觸", distractors:["處","促","黜"], tag:"同音錯別字", note:"「觸類旁通」指接觸某一事物而能推知同類的其他道理，故作「觸」。" },
+        { id:"a26", bank:"A", type:"字形", stem:"「ㄇㄟˋ」力十足", target:"魅", answer:"魅", distractors:["昧","袂","媚"], tag:"形似錯別字", note:"「魅力」作「魅」（鬼部）；「曖昧、愚昧」作「昧」（日部）；「連袂」作「袂」（衣部）。" },
+        { id:"a27", bank:"A", type:"字形", stem:"「ㄏㄨㄛˋ」然開朗", target:"豁", answer:"豁", distractors:["壑","豁","活"], tag:"形似錯別字", note:"「豁（ㄏㄨㄛˋ）然開朗」形容由狹窄幽暗突然變得寬闊明亮，出自陶淵明〈桃花源記〉。" },
+        { id:"a28", bank:"A", type:"字形", stem:"「ㄧˊ」笑大方", target:"貽", answer:"貽", distractors:["遺","怡","飴"], tag:"同音錯別字", note:"「貽笑大方」的「貽」意為遺留、招致，指被內行人笑話，故作「貽」，非「遺」。" },
+        { id:"a29", bank:"A",
