@@ -1,0 +1,1958 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>學測國文 形・音・義專攻｜GSAT 考前 30 天動態遺忘曲線</title>
+  <style>
+    :root {
+      --bg-body: #0b1120;
+      --bg-card: #111827;
+      --bg-card-hover: #172033;
+      --bg-elevated: #1e293b;
+      --bg-input: #0f172a;
+      --border: #1f2937;
+      --border-strong: #334155;
+      --text-main: #f8fafc;
+      --text-sub: #94a3b8;
+      --text-muted: #64748b;
+      --accent: #3b82f6;
+      --accent-glow: rgba(59, 130, 246, 0.35);
+      --accent-soft: rgba(59, 130, 246, 0.14);
+      --highlight: #fbbf24;
+      --highlight-bg: rgba(251, 191, 36, 0.14);
+      --success: #10b981;
+      --success-bg: rgba(16, 185, 129, 0.14);
+      --danger: #ef4444;
+      --danger-bg: rgba(239, 68, 68, 0.14);
+      --danger-dark: #7f1d1d;
+      --danger-dark-hover: #991b1b;
+      --warning: #f59e0b;
+      --warning-bg: rgba(245, 158, 11, 0.14);
+      --purple: #a855f7;
+      --purple-bg: rgba(168, 85, 247, 0.14);
+      --shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --font-sans: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", system-ui, -apple-system, sans-serif;
+    }
+
+    html[data-theme="light"] {
+      --bg-body: #f1f5f9;
+      --bg-card: #ffffff;
+      --bg-card-hover: #f8fafc;
+      --bg-elevated: #e2e8f0;
+      --bg-input: #f8fafc;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text-main: #0f172a;
+      --text-sub: #475569;
+      --text-muted: #64748b;
+      --accent: #2563eb;
+      --accent-glow: rgba(37, 99, 235, 0.22);
+      --accent-soft: rgba(37, 99, 235, 0.1);
+      --highlight: #d97706;
+      --highlight-bg: rgba(217, 119, 6, 0.12);
+      --success: #059669;
+      --success-bg: rgba(5, 150, 105, 0.12);
+      --danger: #dc2626;
+      --danger-bg: rgba(220, 38, 38, 0.12);
+      --danger-dark: #991b1b;
+      --danger-dark-hover: #b91c1c;
+      --warning: #d97706;
+      --warning-bg: rgba(217, 119, 6, 0.12);
+      --purple: #7c3aed;
+      --purple-bg: rgba(124, 58, 237, 0.12);
+      --shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--bg-body);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.6;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    button, input, select, textarea { font-family: inherit; color: inherit; }
+
+    .container {
+      width: 100%;
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 18px 20px 84px;
+      flex: 1;
+    }
+
+    /* 頂部導覽列 */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px 20px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand { display: flex; align-items: center; gap: 14px; }
+
+    .brand-badge {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+      color: #fff;
+      font-weight: 800;
+      font-size: 13px;
+      letter-spacing: 0.5px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 18px var(--accent-glow);
+      flex-shrink: 0;
+    }
+
+    .brand-title { font-size: 19px; font-weight: 800; letter-spacing: 0.5px; line-height: 1.25; }
+    .brand-sub { font-size: 12.5px; color: var(--text-sub); margin-top: 2px; }
+
+    .nav-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    .nav-pills {
+      display: flex;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      padding: 4px;
+      border-radius: 999px;
+      gap: 4px;
+    }
+
+    .nav-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-sub);
+      padding: 7px 15px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .nav-btn:hover { color: var(--text-main); }
+    .nav-btn.active { background: var(--accent); color: #fff; box-shadow: 0 2px 10px var(--accent-glow); }
+
+    .theme-btn {
+      border: 1px solid var(--border);
+      background: var(--bg-input);
+      color: var(--text-main);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .theme-btn:hover { border-color: var(--accent); background: var(--bg-card-hover); }
+
+    /* 三欄模式卡片 */
+    .mode-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .mode-card {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      transition: all 0.18s ease;
+      text-align: left;
+    }
+
+    .mode-card:hover { border-color: var(--border-strong); background: var(--bg-card-hover); transform: translateY(-1px); }
+    .mode-card.active {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px var(--accent), 0 0 20px var(--accent-glow);
+      background: linear-gradient(180deg, var(--accent-soft), var(--bg-card));
+    }
+
+    .mode-title { font-size: 15px; font-weight: 700; margin-bottom: 3px; }
+    .mode-desc { font-size: 12px; color: var(--text-sub); line-height: 1.4; }
+
+    .mode-pill {
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      background: var(--bg-elevated);
+      color: var(--text-main);
+      white-space: nowrap;
+      border: 1px solid var(--border-strong);
+    }
+    .mode-card.active .mode-pill { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+    /* 狀態儀表列 */
+    .status-bar {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px 16px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .stat-pills { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    .stat-pill {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      color: var(--text-sub);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .stat-pill strong { color: var(--text-main); font-weight: 800; }
+    .stat-pill.due strong { color: var(--warning); }
+    .stat-pill.new strong { color: var(--accent); }
+    .stat-pill.done strong { color: var(--success); }
+
+    .controls-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+
+    .controls-left { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    .select-control {
+      background: var(--bg-input);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 7px 11px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      outline: none;
+    }
+    .select-control:focus { border-color: var(--accent); }
+
+    .toggle-star-btn {
+      border: 1px solid var(--border-strong);
+      background: var(--bg-input);
+      color: var(--text-sub);
+      padding: 7px 13px;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .toggle-star-btn.active { background: var(--warning-bg); border-color: var(--warning); color: var(--warning); }
+
+    .pace-box { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--text-sub); }
+    .pace-box input[type="range"] { width: 120px; accent-color: var(--accent); cursor: pointer; }
+    .pace-val { font-weight: 800; color: var(--accent); min-width: 42px; text-align: right; }
+
+    /* 分頁區塊 */
+    .tab-section { display: none; }
+    .tab-section.active { display: block; }
+
+    /* 中央測驗主卡片 */
+    .quiz-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px 28px 28px;
+      box-shadow: var(--shadow);
+    }
+
+    .quiz-card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 22px;
+      flex-wrap: wrap;
+    }
+
+    .badge-group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    .badge {
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+      display: inline-block;
+    }
+    .badge-type-字音 { background: var(--accent-soft); color: var(--accent); border: 1px solid rgba(59,130,246,0.3); }
+    .badge-type-字形 { background: var(--purple-bg); color: var(--purple); border: 1px solid rgba(168,85,247,0.3); }
+    .badge-type-字義 { background: var(--success-bg); color: var(--success); border: 1px solid rgba(16,185,129,0.3); }
+    .badge-tag { background: var(--bg-elevated); color: var(--text-sub); border: 1px solid var(--border-strong); }
+    .badge-state-new { background: var(--accent-soft); color: var(--accent); }
+    .badge-state-due { background: var(--warning-bg); color: var(--warning); }
+    .badge-state-scheduled { background: var(--success-bg); color: var(--success); }
+    .badge-pool { background: var(--bg-input); color: var(--text-muted); border: 1px solid var(--border); }
+
+    .card-actions { display: flex; align-items: center; gap: 8px; }
+
+    .action-btn {
+      border: 1px solid var(--border-strong);
+      background: var(--bg-input);
+      color: var(--text-sub);
+      padding: 6px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .action-btn:hover { border-color: var(--accent); color: var(--text-main); }
+    .action-btn.starred { background: var(--warning-bg); border-color: var(--warning); color: var(--warning); }
+    .action-btn.mastered { background: var(--success-bg); border-color: var(--success); color: var(--success); }
+
+    .question-box { text-align: center; padding: 16px 10px 26px; }
+    .question-hint { font-size: 14px; color: var(--text-sub); margin-bottom: 14px; letter-spacing: 0.5px; }
+
+    .question-stem {
+      font-size: clamp(32px, 5vw, 46px);
+      font-weight: 800;
+      letter-spacing: 3px;
+      line-height: 1.35;
+      color: var(--text-main);
+      word-break: break-word;
+    }
+
+    .target-hl {
+      color: var(--highlight);
+      background: var(--highlight-bg);
+      padding: 2px 8px;
+      border-radius: 10px;
+      border-bottom: 3px solid var(--highlight);
+      margin: 0 2px;
+    }
+
+    /* 2x2 選項區 */
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .option-btn {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 16px 18px;
+      background: var(--bg-input);
+      border: 1.5px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      text-align: left;
+      font-size: 20px;
+      font-weight: 700;
+      transition: all 0.15s ease;
+    }
+    .option-btn:hover:not(:disabled) { border-color: var(--accent); background: var(--bg-card-hover); transform: translateY(-1px); }
+    .option-btn:disabled { cursor: default; }
+
+    .keycap {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 28px;
+      height: 28px;
+      padding: 0 6px;
+      border-radius: 6px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      color: var(--text-sub);
+      font-size: 13px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .option-btn.correct { border-color: var(--success); background: var(--success-bg); color: var(--success); }
+    .option-btn.correct .keycap { background: var(--success); color: #fff; border-color: var(--success); }
+    .option-btn.wrong { border-color: var(--danger); background: var(--danger-bg); color: var(--danger); }
+    .option-btn.wrong .keycap { background: var(--danger); color: #fff; border-color: var(--danger); }
+
+    .giveup-wrap { display: flex; justify-content: center; margin-bottom: 6px; }
+
+    .giveup-btn {
+      background: var(--danger-dark);
+      color: #fecaca;
+      border: 1px solid rgba(239, 68, 68, 0.45);
+      padding: 10px 22px;
+      border-radius: var(--radius-sm);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      transition: all 0.16s ease;
+    }
+    .giveup-btn:hover:not(:disabled) { background: var(--danger-dark-hover); color: #fff; }
+    .giveup-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .giveup-btn .keycap { background: rgba(0,0,0,0.28); border-color: rgba(255,255,255,0.2); color: #fecaca; height: 22px; min-width: auto; font-size: 11.5px; }
+
+    /* 解析與 SM-2 回饋區 */
+    .reveal-panel {
+      margin-top: 22px;
+      padding-top: 20px;
+      border-top: 1px dashed var(--border-strong);
+      display: none;
+      animation: fadeIn 0.2s ease;
+    }
+    .reveal-panel.show { display: block; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .analysis-card {
+      background: var(--bg-input);
+      border: 1px solid var(--border-strong);
+      border-left: 4px solid var(--accent);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      margin-bottom: 18px;
+    }
+
+    .analysis-title {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--accent);
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .linked-notice {
+      font-size: 12px;
+      color: var(--warning);
+      background: var(--warning-bg);
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+
+    .analysis-text { font-size: 15px; color: var(--text-main); line-height: 1.7; }
+    .sm2-label { font-size: 13px; color: var(--text-sub); margin-bottom: 10px; font-weight: 600; }
+
+    .sm2-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .sm2-btn {
+      border: 1.5px solid var(--border-strong);
+      background: var(--bg-input);
+      border-radius: var(--radius-sm);
+      padding: 10px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      transition: all 0.15s ease;
+    }
+    .sm2-btn:hover { transform: translateY(-1px); }
+    .sm2-btn .sm2-top { display: flex; align-items: center; gap: 6px; font-size: 13.5px; font-weight: 700; }
+    .sm2-btn .sm2-sub { font-size: 11.5px; color: var(--text-muted); }
+
+    .sm2-btn.q:hover, .sm2-btn.q.selected { border-color: var(--danger); background: var(--danger-bg); color: var(--danger); }
+    .sm2-btn.w:hover, .sm2-btn.w.selected { border-color: var(--warning); background: var(--warning-bg); color: var(--warning); }
+    .sm2-btn.e:hover, .sm2-btn.e.selected { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+    .sm2-btn.r:hover, .sm2-btn.r.selected { border-color: var(--success); background: var(--success-bg); color: var(--success); }
+
+    .next-wrap { display: flex; justify-content: flex-end; }
+    .next-btn {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 12px 26px;
+      border-radius: var(--radius-sm);
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 4px 16px var(--accent-glow);
+      transition: all 0.16s ease;
+    }
+    .next-btn:hover { filter: brightness(1.08); transform: translateY(-1px); }
+
+    .empty-state { text-align: center; padding: 48px 20px; color: var(--text-sub); }
+    .empty-state h3 { font-size: 20px; color: var(--text-main); margin-bottom: 10px; }
+    .empty-actions { display: flex; justify-content: center; gap: 10px; margin-top: 18px; flex-wrap: wrap; }
+
+    /* 題庫總覽（表格結構） */
+    .panel-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px 22px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+
+    .filter-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+
+    .search-input {
+      flex: 1;
+      min-width: 200px;
+      background: var(--bg-input);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 7px 12px;
+      font-size: 13.5px;
+      outline: none;
+    }
+    .search-input:focus { border-color: var(--accent); }
+
+    .bank-summary {
+      font-size: 13px;
+      color: var(--text-sub);
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius-md); }
+
+    table.bank-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      text-align: left;
+    }
+
+    .bank-table th {
+      background: var(--bg-elevated);
+      color: var(--text-sub);
+      font-weight: 700;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border-strong);
+      white-space: nowrap;
+    }
+
+    .bank-table td {
+      padding: 11px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    .bank-table tr:last-child td { border-bottom: none; }
+    .bank-table tr:hover td { background: var(--bg-card-hover); }
+    .bank-table tr.is-mastered td { opacity: 0.55; }
+
+    .tbl-stem { font-size: 15px; font-weight: 800; color: var(--text-main); white-space: nowrap; }
+    .tbl-target { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+    .tbl-ans { font-weight: 800; color: var(--success); margin-bottom: 3px; }
+    .tbl-note { font-size: 12.5px; color: var(--text-sub); line-height: 1.5; max-width: 420px; }
+
+    .pagination {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    /* 匯入與備份 */
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .section-title { font-size: 17px; font-weight: 800; margin-bottom: 8px; }
+    .section-desc { font-size: 13.5px; color: var(--text-sub); margin-bottom: 12px; line-height: 1.6; }
+
+    .drop-zone {
+      border: 2px dashed var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      text-align: center;
+      background: var(--bg-input);
+      cursor: pointer;
+      margin-bottom: 12px;
+      transition: all 0.18s ease;
+      font-size: 13.5px;
+      color: var(--text-sub);
+    }
+    .drop-zone:hover, .drop-zone.dragover { border-color: var(--accent); background: var(--accent-soft); color: var(--text-main); }
+
+    .code-sample {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 9px 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      color: var(--text-sub);
+      overflow-x: auto;
+      margin-bottom: 12px;
+      white-space: nowrap;
+    }
+
+    .import-textarea {
+      width: 100%;
+      min-height: 130px;
+      background: var(--bg-input);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 11px;
+      font-size: 13px;
+      resize: vertical;
+      outline: none;
+      margin-bottom: 12px;
+    }
+    .import-textarea:focus { border-color: var(--accent); }
+
+    .btn-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 8px 15px;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-secondary {
+      background: var(--bg-elevated);
+      color: var(--text-main);
+      border: 1px solid var(--border-strong);
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-danger {
+      background: var(--danger-bg);
+      color: var(--danger);
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .toast {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      background: var(--bg-elevated);
+      color: var(--text-main);
+      border: 1px solid var(--accent);
+      padding: 12px 18px;
+      border-radius: var(--radius-sm);
+      box-shadow: var(--shadow);
+      font-size: 14px;
+      font-weight: 600;
+      z-index: 999;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(-8px);
+      transition: all 0.2s ease;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    /* 底部快捷鍵提示列 */
+    .shortcut-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--bg-card);
+      border-top: 1px solid var(--border);
+      padding: 9px 16px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      font-size: 12.5px;
+      color: var(--text-sub);
+      z-index: 100;
+    }
+    .sc-item { display: inline-flex; align-items: center; gap: 4px; }
+    .sc-key {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      border-radius: 4px;
+      padding: 1px 6px;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    @media (max-width: 860px) {
+      .mode-grid, .grid-2 { grid-template-columns: 1fr; }
+      .options-grid { grid-template-columns: 1fr; }
+      .sm2-grid { grid-template-columns: repeat(2, 1fr); }
+      .quiz-card { padding: 18px 16px 22px; }
+      .shortcut-bar { display: none; }
+      .container { padding-bottom: 28px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- 頂部導覽列 -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-badge">GSAT</div>
+        <div>
+          <div class="brand-title">學測國文 形・音・義專攻</div>
+          <div class="brand-sub">考前 30 天動態遺忘曲線・支援萬字離線擴充</div>
+        </div>
+      </div>
+      <div class="nav-right">
+        <div class="nav-pills">
+          <button class="nav-btn active" data-tab="quiz">測驗專攻</button>
+          <button class="nav-btn" data-tab="bank">題庫總覽</button>
+          <button class="nav-btn" data-tab="import">匯入與備份</button>
+        </div>
+        <button id="themeToggle" class="theme-btn">☀ 亮色</button>
+      </div>
+    </header>
+
+    <!-- 三欄式模式切換卡片 -->
+    <section class="mode-grid">
+      <button class="mode-card active" data-mode="A">
+        <div>
+          <div class="mode-title">模式 A｜精華必考庫</div>
+          <div class="mode-desc">大考高頻必考・嚴格遺忘曲線排程</div>
+        </div>
+        <span class="mode-pill" id="countModeA">40 題</span>
+      </button>
+      <button class="mode-card" data-mode="B">
+        <div>
+          <div class="mode-title">模式 B｜大範圍盲測庫</div>
+          <div class="mode-desc">跨範圍全隨機・錯題自動連動 A</div>
+        </div>
+        <span class="mode-pill" id="countModeB">40 題</span>
+      </button>
+      <button class="mode-card" data-mode="AB">
+        <div>
+          <div class="mode-title">模式 A+B｜黃金比例混抽</div>
+          <div class="mode-desc" id="mixCardDesc">70% 精華遺忘曲線 + 30% 大範圍盲測</div>
+        </div>
+        <span class="mode-pill" id="mixRatioBadge">70/30</span>
+      </button>
+    </section>
+
+    <!-- 儀表數據與控制列 -->
+    <section class="status-bar">
+      <div class="stat-pills">
+        <span class="stat-pill due">待複習 <strong id="statDue">0</strong></span>
+        <span class="stat-pill new">未測新題 <strong id="statNew">0</strong></span>
+        <span class="stat-pill done">今日完成 <strong id="statToday">0</strong></span>
+        <span class="stat-pill">正確率 <strong id="statAcc">--</strong></span>
+      </div>
+      <div class="controls-row">
+        <div class="controls-left">
+          <select id="mixRatioSelect" class="select-control" title="模式 A+B 混抽比例">
+            <option value="80">混抽 80% A / 20% B</option>
+            <option value="70" selected>混抽 70% A / 30% B</option>
+            <option value="60">混抽 60% A / 40% B</option>
+            <option value="50">混抽 50% A / 50% B</option>
+          </select>
+          <select id="typeFilter" class="select-control">
+            <option value="ALL">混合出題 (形・音・義)</option>
+            <option value="字音">只測字音</option>
+            <option value="字形">只測字形</option>
+            <option value="字義">只測字義</option>
+          </select>
+          <button id="starOnlyBtn" class="toggle-star-btn">★ 只考錯題/星號</button>
+        </div>
+        <div class="pace-box">
+          <span>節奏</span>
+          <input id="paceSlider" type="range" min="0.70" max="1.30" step="0.05" value="1.00" />
+          <span class="pace-val" id="paceValue">1.00x</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 分頁 1：測驗專攻 -->
+    <main id="tab-quiz" class="tab-section active">
+      <div class="quiz-card" id="quizCard">
+        <div class="quiz-card-header">
+          <div class="badge-group" id="quizBadges"></div>
+          <div class="card-actions">
+            <button id="btnStar" class="action-btn">☆ 星號</button>
+            <button id="btnMaster" class="action-btn">✓ 剔除已會</button>
+          </div>
+        </div>
+
+        <div class="question-box">
+          <div class="question-hint" id="questionHint"></div>
+          <div class="question-stem" id="questionStem"></div>
+        </div>
+
+        <div class="options-grid" id="optionsGrid"></div>
+
+        <div class="giveup-wrap">
+          <button id="btnGiveUp" class="giveup-btn">
+            直接不會（秒看答案）
+            <span class="keycap">0 / X</span>
+          </button>
+        </div>
+
+        <div class="reveal-panel" id="revealPanel">
+          <div class="analysis-card">
+            <div class="analysis-title">
+              <span>四選項與大考考點精準解析</span>
+              <span class="linked-notice" id="linkedNotice" style="display:none;">已自動收錄至模式 A 精華錯題庫</span>
+            </div>
+            <div class="analysis-text" id="analysisText"></div>
+          </div>
+
+          <div class="sm2-label">考前 30 天 SM-2 動態間隔回饋（隨節奏倍率即時調整）：</div>
+          <div class="sm2-grid">
+            <button class="sm2-btn q" data-grade="Q">
+              <div class="sm2-top"><span class="keycap">Q</span> 答錯重置</div>
+              <div class="sm2-sub" id="hintQ">當日重測</div>
+            </button>
+            <button class="sm2-btn w" data-grade="W">
+              <div class="sm2-top"><span class="keycap">W</span> 吃力</div>
+              <div class="sm2-sub" id="hintW">1 天後</div>
+            </button>
+            <button class="sm2-btn e" data-grade="E">
+              <div class="sm2-top"><span class="keycap">E</span> 順利</div>
+              <div class="sm2-sub" id="hintE">2 天後</div>
+            </button>
+            <button class="sm2-btn r" data-grade="R">
+              <div class="sm2-top"><span class="keycap">R</span> 秒殺</div>
+              <div class="sm2-sub" id="hintR">4 天後</div>
+            </button>
+          </div>
+
+          <div class="next-wrap">
+            <button id="btnNext" class="next-btn">
+              下一題 <span class="keycap" style="background:rgba(255,255,255,0.2);color:#fff;border-color:rgba(255,255,255,0.35);">Enter</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="quiz-card empty-state" id="emptyQuiz" style="display:none;">
+        <h3>目前篩選條件下沒有可測驗的題目</h3>
+        <p>可放寬篩選條件、顯示全部題目，或前往「題庫總覽」管理與還原已剔除題目。</p>
+        <div class="empty-actions">
+          <button id="emptyShowAllBtn" class="btn-primary">顯示全部題目</button>
+          <button id="emptyGoBankBtn" class="btn-secondary">前往題庫總覽</button>
+        </div>
+      </div>
+    </main>
+
+    <!-- 分頁 2：題庫總覽 -->
+    <section id="tab-bank" class="tab-section">
+      <div class="panel-card">
+        <div class="filter-bar">
+          <select id="bankStateFilter" class="select-control">
+            <option value="ALL">全部狀態</option>
+            <option value="MODE_A">模式 A｜精華必考庫</option>
+            <option value="WRONG">錯題本</option>
+            <option value="STAR">★ 星號收藏</option>
+            <option value="DUE">今日待複習</option>
+            <option value="MASTERED">✓ 已精熟（已剔除）</option>
+          </select>
+          <select id="bankTypeFilter" class="select-control">
+            <option value="ALL">全部題型</option>
+            <option value="字音">字音</option>
+            <option value="字形">字形</option>
+            <option value="字義">字義</option>
+          </select>
+          <select id="bankTagFilter" class="select-control">
+            <option value="ALL">全部標籤</option>
+            <option value="一字多音">一字多音</option>
+            <option value="形似錯別字">形似錯別字</option>
+            <option value="古今異義">古今異義</option>
+            <option value="成語典故字">成語典故字</option>
+            <option value="自訂匯入">自訂匯入</option>
+          </select>
+          <input id="bankSearch" class="search-input" type="text" placeholder="搜尋詞語、目標字、正解或解析..." />
+        </div>
+
+        <div class="bank-summary">
+          <span id="bankCountText">共 0 筆</span>
+          <span id="bankPageText">1 / 1</span>
+        </div>
+
+        <div class="table-wrap">
+          <table class="bank-table">
+            <thead>
+              <tr>
+                <th>題目詞語 / 目標字</th>
+                <th>題型</th>
+                <th>正解與考點解析</th>
+                <th>標籤 / 題庫</th>
+                <th>複習狀態</th>
+                <th>操作</th>
+              </tr>
+            </thead>
+            <tbody id="bankTableBody"></tbody>
+          </table>
+        </div>
+
+        <div class="pagination">
+          <button id="prevPageBtn" class="btn-secondary">上一頁</button>
+          <span id="pageIndicator" style="font-size:13.5px;color:var(--text-sub);">1 / 1</span>
+          <button id="nextPageBtn" class="btn-secondary">下一頁</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 分頁 3：匯入與備份 -->
+    <section id="tab-import" class="tab-section">
+      <div class="grid-2">
+        <div class="panel-card">
+          <div class="section-title">萬字級題庫匯入（支援 18,000 題）</div>
+          <div class="section-desc">
+            採用瀏覽器 <strong>IndexedDB</strong> 離線儲存（並提供 LocalStorage 備援）。支援逗號 <code>,</code> 或 <code>Tab</code> 分隔：<br />
+            <code>題型, 題目詞語, 目標字, 正解, 干擾1, 干擾2, 干擾3, 考點標籤(選填), 解析筆記(選填)</code>
+          </div>
+          <div class="code-sample">字音,「怙」惡不悛,怙,ㄏㄨˋ,ㄍㄨˇ,ㄍㄨˋ,ㄎㄨˋ,一字多音,「怙」音ㄏㄨˋ，意為依仗、憑藉。</div>
+
+          <div id="dropZone" class="drop-zone">
+            📂 點擊選擇或拖曳 <strong>.csv / .txt</strong> 檔案至此處
+            <input id="csvFileInput" type="file" accept=".csv,.txt" style="display:none;" />
+          </div>
+
+          <textarea id="csvTextarea" class="import-textarea" placeholder="或直接於此處貼上多行 CSV / Excel Tab 分隔資料..."></textarea>
+
+          <div class="btn-row">
+            <select id="importTargetPool" class="select-control">
+              <option value="B">匯入至：模式 B（大範圍盲測庫）</option>
+              <option value="A">匯入至：模式 A（精華必考庫）</option>
+            </select>
+            <button id="downloadCsvTplBtn" class="btn-secondary">下載範例 CSV</button>
+            <button id="importCsvBtn" class="btn-primary">執行匯入</button>
+          </div>
+        </div>
+
+        <div class="panel-card">
+          <div class="section-title">進度代碼匯出／匯入與離線備份</div>
+          <div class="section-desc">
+            可下載完整 <code>.json</code> 備份檔，或產生輕量「進度代碼」於手機與電腦間快速同步學習進度、星號與排程。
+          </div>
+
+          <div class="btn-row" style="margin-bottom:12px;">
+            <button id="exportJsonBtn" class="btn-primary">下載完整備份 (.json)</button>
+            <button id="genCodeBtn" class="btn-secondary">產生進度代碼</button>
+            <button id="copyCodeBtn" class="btn-secondary">複製代碼</button>
+          </div>
+
+          <textarea id="progressCodeArea" class="import-textarea" style="min-height:110px;" placeholder="點擊「產生進度代碼」會顯示於此；或貼上其他裝置的進度代碼後按「套用進度代碼」..."></textarea>
+
+          <div class="btn-row">
+            <label class="btn-secondary" style="cursor:pointer;">
+              從 .json 檔還原
+              <input id="importJsonInput" type="file" accept=".json" style="display:none;" />
+            </label>
+            <button id="applyCodeBtn" class="btn-primary">套用進度代碼</button>
+            <button id="resetProgressBtn" class="btn-danger">重置全部進度</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- 底部全鍵盤快捷鍵提示列（無語音版） -->
+  <footer class="shortcut-bar">
+    <span class="sc-item"><span class="sc-key">1</span> <span class="sc-key">2</span> <span class="sc-key">3</span> <span class="sc-key">4</span> 選 A/B/C/D</span>
+    <span>｜</span>
+    <span class="sc-item"><span class="sc-key">0</span> / <span class="sc-key">X</span> 直接不會</span>
+    <span>｜</span>
+    <span class="sc-item"><span class="sc-key">Q</span> <span class="sc-key">W</span> <span class="sc-key">E</span> <span class="sc-key">R</span> 遺忘曲線回饋</span>
+    <span>｜</span>
+    <span class="sc-item"><span class="sc-key">S</span> 星號</span>
+    <span>｜</span>
+    <span class="sc-item"><span class="sc-key">Enter</span> 下一題</span>
+  </footer>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      /* =========================================================
+         1. 內建 80 題台灣高中學測大考高頻「形・音・義」題庫
+            模式 A（精華必考庫）：40 題（字音14、字形13、字義13）
+            模式 B（大範圍盲測庫）：40 題（字音14、字形13、字義13）
+         ========================================================= */
+      const BUILTIN_QUESTIONS = [
+        // ==================== 模式 A：字音（14題） ====================
+        { id: "A01", pool: "A", type: "字音", stem: "「怙」惡不悛", target: "怙", answer: "ㄏㄨˋ", distractors: ["ㄍㄨˇ", "ㄍㄨˋ", "ㄎㄨˋ"], tag: "一字多音", note: "正解ㄏㄨˋ（依仗、憑藉）。「怙」惡不悛（ㄏㄨˋ ㄜˋ ㄅㄨˋ ㄑㄩㄢ）指依仗權勢作惡不改。干擾辨析：形近字「沽」音ㄍㄨ、「估」音ㄍㄨ、「姑」音ㄍㄨ。" },
+        { id: "A02", pool: "A", type: "字音", stem: "「裨」補闕漏", target: "裨", answer: "ㄅㄧˋ", distractors: ["ㄆㄧˊ", "ㄅㄟ", "ㄆㄧˋ"], tag: "一字多音", note: "正解ㄅㄧˋ（益、補）。語出〈出師表〉。干擾辨析：作「副、偏」解時音ㄆㄧˊ（如偏裨）；「碑」音ㄅㄟ；「睥」睨音ㄅㄧˋ或ㄆㄧˋ。" },
+        { id: "A03", pool: "A", type: "字音", stem: "「瞠」目結舌", target: "瞠", answer: "ㄔㄥ", distractors: ["ㄊㄤˊ", "ㄔㄥˊ", "ㄊㄤˇ"], tag: "成語典故字", note: "正解ㄔㄥ。形容瞪大眼睛說不出話。干擾辨析：常因聲旁「堂」而誤讀為ㄊㄤˊ，注意「膛」音ㄊㄤˊ、「躺」音ㄊㄤˇ。" },
+        { id: "A04", pool: "A", type: "字音", stem: "「戛」然而止", target: "戛", answer: "ㄐㄧㄚˊ", distractors: ["ㄍㄚˊ", "ㄐㄧㄚˇ", "ㄍㄜˊ"], tag: "成語典故字", note: "正解ㄐㄧㄚˊ。形容聲音突然停止。干擾辨析：形近字「嘎」音ㄍㄚ；不可誤讀為三聲ㄐㄧㄚˇ或ㄍㄜˊ。" },
+        { id: "A05", pool: "A", type: "字音", stem: "「傴」僂提攜", target: "傴", answer: "ㄩˇ", distractors: ["ㄡ", "ㄑㄩ", "ㄡˇ"], tag: "一字多音", note: "正解ㄩˇ。語出〈醉翁亭記〉，「傴僂」指彎腰駝背的老人。干擾辨析：同聲旁「謳」音ㄡ、「區」音ㄑㄩ、「嘔」音ㄡˇ。" },
+        { id: "A06", pool: "A", type: "字音", stem: "「鍥」而不舍", target: "鍥", answer: "ㄑㄧㄝˋ", distractors: ["ㄑㄧˋ", "ㄐㄧㄝˊ", "ㄒㄧㄝˋ"], tag: "成語典故字", note: "正解ㄑㄧㄝˋ（雕刻）。語出〈勸學〉。干擾辨析：「契」約音ㄑㄧˋ；「潔」音ㄐㄧㄝˊ；「楔」子音ㄒㄧㄝ。" },
+        { id: "A07", pool: "A", type: "字音", stem: "「雋」永深長", target: "雋", answer: "ㄐㄩㄢˋ", distractors: ["ㄐㄩㄣˋ", "ㄐㄩㄢˇ", "ㄗㄨㄣ"], tag: "一字多音", note: "正解ㄐㄩㄢˋ（意味深長）。干擾辨析：作「才智出眾」解時通「俊」，音ㄐㄩㄣˋ（如雋秀、英雋）。" },
+        { id: "A08", pool: "A", type: "字音", stem: "「熾」熱難耐", target: "熾", answer: "ㄔˋ", distractors: ["ㄓˋ", "ㄓ", "ㄔ"], tag: "一字多音", note: "正解ㄔˋ（火勢猛烈）。如白熾燈、熾盛皆音ㄔˋ。干擾辨析：不可因聲旁「戠」而誤讀為ㄓˋ或ㄓ（織）。" },
+        { id: "A09", pool: "A", type: "字音", stem: "「抨」擊時弊", target: "抨", answer: "ㄆㄥ", distractors: ["ㄆㄧㄥˊ", "ㄆㄥˊ", "ㄅㄥ"], tag: "一字多音", note: "正解ㄆㄥ（指責、批評）。干擾辨析：不可因聲旁「平」誤讀為ㄆㄧㄥˊ（評、萍），亦非二聲ㄆㄥˊ。" },
+        { id: "A10", pool: "A", type: "字音", stem: "「緋」聞纏身", target: "緋", answer: "ㄈㄟ", distractors: ["ㄈㄟˇ", "ㄈㄟˋ", "ㄆㄟˊ"], tag: "一字多音", note: "正解ㄈㄟ（深紅色）。干擾辨析：「誹」謗音ㄈㄟˇ；「斐」然音ㄈㄟˇ；「徘」徊音ㄆㄞˊ。" },
+        { id: "A11", pool: "A", type: "字音", stem: "「桎」梏束縛", target: "桎", answer: "ㄓˋ", distractors: ["ㄓˊ", "ㄐㄧㄝˊ", "ㄓˇ"], tag: "成語典故字", note: "正解ㄓˋ（腳鐐）。「桎梏」音ㄓˋ ㄍㄨˋ，比喻束縛。干擾辨析：「姪」子音ㄓˊ；「窒」息音ㄓˋ。" },
+        { id: "A12", pool: "A", type: "字音", stem: "「媲」美前賢", target: "媲", answer: "ㄆㄧˋ", distractors: ["ㄅㄧˋ", "ㄆㄧˊ", "ㄅㄧˇ"], tag: "一字多音", note: "正解ㄆㄧˋ（比美、相配）。干擾辨析：不可誤讀為ㄅㄧˋ（庇、幣）或ㄆㄧˊ（琵）。" },
+        { id: "A13", pool: "A", type: "字音", stem: "「酗」酒滋事", target: "酗", answer: "ㄒㄩˋ", distractors: ["ㄒㄩㄥ", "ㄒㄩㄥˋ", "ㄒㄩ"], tag: "一字多音", note: "正解ㄒㄩˋ（沉迷飲酒）。干擾辨析：不可因聲旁「凶」而誤讀為ㄒㄩㄥ，亦非一聲ㄒㄩ。" },
+        { id: "A14", pool: "A", type: "字音", stem: "「箴」言勸世", target: "箴", answer: "ㄓㄣ", distractors: ["ㄐㄧㄢ", "ㄒㄧㄢˊ", "ㄓㄣˋ"], tag: "成語典故字", note: "正解ㄓㄣ（規勸告誡）。干擾辨析：形近字「緘」口音ㄐㄧㄢ；「鹹」音ㄒㄧㄢˊ；「減」音ㄐㄧㄢˇ。" },
+
+        // ==================== 模式 A：字形（13題） ====================
+        { id: "A15", pool: "A", type: "字形", stem: "名列前「ㄇㄠˊ」", target: "茅", answer: "茅", distractors: ["矛", "袤", "楙"], tag: "形似錯別字", note: "正解「茅」。古代行軍前鋒舉茅草為旗，比喻名次列在前頭。干擾辨析：「矛」為兵器（自相矛盾）；「袤」指長度（廣袤）。" },
+        { id: "A16", pool: "A", type: "字形", stem: "迫不及「ㄉㄞˋ」", target: "待", answer: "待", distractors: ["怠", "代", "貸"], tag: "形似錯別字", note: "正解「待」（等待）。干擾辨析：「怠」為懈怠；「貸」為推卸（責無旁貸）；「代」為代替。" },
+        { id: "A17", pool: "A", type: "字形", stem: "再接再「ㄌㄧˋ」", target: "厲", answer: "厲", distractors: ["勵", "歷", "礪"], tag: "成語典故字", note: "正解「厲」。原指鬥雞相鬥前磨嘴，「厲」通「礪」（磨），比喻繼續努力。不可誤寫為「勵」（鼓勵）。" },
+        { id: "A18", pool: "A", type: "字形", stem: "按「ㄅㄨˋ」就班", target: "部", answer: "部", distractors: ["步", "布", "簿"], tag: "形似錯別字", note: "正解「部」（門類、次序）。干擾辨析：常誤寫為「步」（腳步），「按部就班」強調依門類與次序行事。" },
+        { id: "A19", pool: "A", type: "字形", stem: "趨之若「ㄨˋ」", target: "鶩", answer: "鶩", distractors: ["騖", "霧", "務"], tag: "形似錯別字", note: "正解「鶩」（從鳥，指野鴨）。像成群鴨子般奔去。干擾辨析：「騖」從馬，用於「好高騖遠」、「心無旁騖」。" },
+        { id: "A20", pool: "A", type: "字形", stem: "好高「ㄨˋ」遠", target: "騖", answer: "騖", distractors: ["鶩", "務", "霧"], tag: "形似錯別字", note: "正解「騖」（從馬，意為奔馳、追求）。干擾辨析：「鶩」從鳥，用於「趨之若鶩」。" },
+        { id: "A21", pool: "A", type: "字形", stem: "變本加「ㄌㄧˋ」", target: "厲", answer: "厲", distractors: ["利", "勵", "歷"], tag: "形似錯別字", note: "正解「厲」（猛烈、嚴重）。指情況比原來更加嚴重。干擾辨析：不可寫作「利」（利益）或「勵」（勉勵）。" },
+        { id: "A22", pool: "A", type: "字形", stem: "一「ㄔㄡˊ」莫展", target: "籌", answer: "籌", distractors: ["愁", "躊", "儔"], tag: "形似錯別字", note: "正解「籌」（計策、籌碼）。一點計策也施展不出來。干擾辨析：「愁」為憂愁；「躊」躇為猶豫。" },
+        { id: "A23", pool: "A", type: "字形", stem: "破「ㄈㄨˇ」沉舟", target: "釜", answer: "釜", distractors: ["斧", "甫", "輔"], tag: "成語典故字", note: "正解「釜」（鍋子）。典出項羽鉅鹿之戰，打破煮飯鍋子以示決心。干擾辨析：「斧」為斧頭（班門弄斧）。" },
+        { id: "A24", pool: "A", type: "字形", stem: "「ㄐㄧˊ」手問題", target: "棘", answer: "棘", distractors: ["辣", "亟", "疾"], tag: "形似錯別字", note: "正解「棘」（荊棘刺手，比喻難處理）。干擾辨析：「辣」手用於「辣手摧花」；「亟」音ㄐㄧˊ（急迫）。" },
+        { id: "A25", pool: "A", type: "字形", stem: "「ㄍㄨ」名釣譽", target: "沽", answer: "沽", distractors: ["估", "姑", "孤"], tag: "形似錯別字", note: "正解「沽」（買賣、謀取）。用不正當手段謀取名聲。干擾辨析：「估」為估計；「孤」為孤獨。" },
+        { id: "A26", pool: "A", type: "字形", stem: "不「ㄐㄧㄥˋ」而走", target: "脛", answer: "脛", distractors: ["徑", "頸", "勁"], tag: "形似錯別字", note: "正解「脛」（小腿）。沒有小腿卻能跑得很快，比喻消息迅速傳開。干擾辨析：「徑」為小路（大相逕庭）。" },
+        { id: "A27", pool: "A", type: "字形", stem: "「ㄘㄢˇ」絕人寰", target: "慘", answer: "慘", distractors: ["殘", "慚", "讒"], tag: "形似錯別字", note: "正解「慘」（悲慘）。悲慘到人世間絕無僅有。干擾辨析：「殘」為殘忍、殘缺；「慚」為慚愧；「讒」為毀謗。" },
+
+        // ==================== 模式 A：字義（13題） ====================
+        { id: "A28", pool: "A", type: "字義", stem: "不「期」而遇", target: "期", answer: "約定", distractors: ["期望", "期限", "滿一年"], tag: "古今異義", note: "正解「約定」。沒有事先約定卻碰巧相遇。干擾辨析：「期年」指滿一年（音ㄐㄧ）；「期待」指期望。" },
+        { id: "A29", pool: "A", type: "字義", stem: "「走」馬看花", target: "走", answer: "奔跑、快行", distractors: ["步行", "離開", "趨向"], tag: "古今異義", note: "正解「奔跑、快行」。古漢語「走」指跑，「行」才是走。干擾辨析：今義常指步行，古今異義必考。" },
+        { id: "A30", pool: "A", type: "字義", stem: "「去」國懷鄉", target: "去", answer: "離開", distractors: ["前往", "消除", "距離"], tag: "古今異義", note: "正解「離開」。語出〈岳陽樓記〉，指離開京城。干擾辨析：今義多指前往，古文多作離開解。" },
+        { id: "A31", pool: "A", type: "字義", stem: "「微」斯人，吾誰與歸", target: "微", answer: "如果沒有", distractors: ["微小", "暗中", "衰落"], tag: "古今異義", note: "正解「如果沒有」。語出〈岳陽樓記〉，作假設連詞。如「微管仲，吾其被髮左衽矣」。" },
+        { id: "A32", pool: "A", type: "字義", stem: "「比」鄰而居", target: "比", answer: "緊靠、相鄰", distractors: ["比較", "等到", "勾結"], tag: "一字多音", note: "正解「緊靠、相鄰」（音ㄅㄧˋ）。干擾辨析：「比及三年」意為等到；「朋比為奸」意為勾結。" },
+        { id: "A33", pool: "A", type: "字義", stem: "「屬」予作文以記之", target: "屬", answer: "託付、囑託", distractors: ["屬於", "類、輩", "連接"], tag: "一字多音", note: "正解「託付、囑託」（通「囑」，音ㄓㄨˇ）。語出〈岳陽樓記〉。干擾辨析：「桑竹之屬」意為類、輩。" },
+        { id: "A34", pool: "A", type: "字義", stem: "「曾」益其所不能", target: "曾", answer: "增加", distractors: ["曾經", "竟然", "重疊"], tag: "一字多音", note: "正解「增加」（通「增」，音ㄗㄥ）。語出《孟子》。干擾辨析：「曾不吝情去留」意為竟然。" },
+        { id: "A35", pool: "A", type: "字義", stem: "「謝」絕訪客", target: "謝", answer: "推辭、拒絕", distractors: ["感謝", "凋落", "道歉"], tag: "古今異義", note: "正解「推辭、拒絕」。干擾辨析：古文中「謝」亦常指道歉（長跪而謝之）或告訴（多謝後世人）。" },
+        { id: "A36", pool: "A", type: "字義", stem: "「亡」羊補牢", target: "亡", answer: "逃跑、遺失", distractors: ["死亡", "滅亡", "沒有"], tag: "古今異義", note: "正解「逃跑、遺失」。羊逃失了才補羊圈。干擾辨析：「亡」通「無」時音ㄨˊ，意為沒有。" },
+        { id: "A37", pool: "A", type: "字義", stem: "「兵」連禍結", target: "兵", answer: "戰爭", distractors: ["士兵", "兵器", "軍事"], tag: "古今異義", note: "正解「戰爭」。指戰爭接連不斷。干擾辨析：「短兵相接」指兵器；「草木皆兵」指士兵。" },
+        { id: "A38", pool: "A", type: "字義", stem: "「顧」左右而言他", target: "顧", answer: "回頭看、環視", distractors: ["照顧", "拜訪", "反而"], tag: "古今異義", note: "正解「回頭看、環視」。干擾辨析：「三顧茅廬」為拜訪；「顧不如蜀鄙之僧哉」為反而。" },
+        { id: "A39", pool: "A", type: "字義", stem: "「徒」勞無功", target: "徒", answer: "白白地、空", distractors: ["步行", "門徒", "僅僅"], tag: "古今異義", note: "正解「白白地、空」。干擾辨析：「家徒四壁」意為僅僅；「徒步」意為步行。" },
+        { id: "A40", pool: "A", type: "字義", stem: "「假」公濟私", target: "假", answer: "借用、憑藉", distractors: ["虛偽", "休假", "假如"], tag: "古今異義", note: "正解「借用、憑藉」。如〈勸學〉「善假於物也」亦為憑藉、借助之意。" },
+
+        // ==================== 模式 B：字音（14題） ====================
+        { id: "B01", pool: "B", type: "字音", stem: "「砧」板切菜", target: "砧", answer: "ㄓㄣ", distractors: ["ㄓㄢ", "ㄉㄧㄢ", "ㄓㄢˋ"], tag: "一字多音", note: "正解ㄓㄣ（切菜墊板）。干擾辨析：不可因聲旁「占」而誤讀為ㄓㄢ（沾、粘）或ㄓㄢˋ（站）。" },
+        { id: "B02", pool: "B", type: "字音", stem: "「塑」膠製品", target: "塑", answer: "ㄙㄨˋ", distractors: ["ㄕㄨㄛˋ", "ㄙㄨㄛˋ", "ㄕㄨˋ"], tag: "一字多音", note: "正解ㄙㄨˋ。塑膠、塑造、雕塑皆讀ㄙㄨˋ。干擾辨析：常誤讀為ㄕㄨㄛˋ（朔）。" },
+        { id: "B03", pool: "B", type: "字音", stem: "「瞥」見一眼", target: "瞥", answer: "ㄆㄧㄝ", distractors: ["ㄅㄧㄝ", "ㄆㄧㄝˇ", "ㄅㄧˋ"], tag: "一字多音", note: "正解ㄆㄧㄝ（很快看一眼）。干擾辨析：形近字「撇」音ㄆㄧㄝˇ；「憋」音ㄅㄧㄝ。" },
+        { id: "B04", pool: "B", type: "字音", stem: "「狙」擊目標", target: "狙", answer: "ㄐㄩ", distractors: ["ㄗㄨˇ", "ㄐㄩˇ", "ㄑㄩ"], tag: "一字多音", note: "正解ㄐㄩ（暗中伏擊）。干擾辨析：不可因形近字「阻」而誤讀為ㄗㄨˇ，亦非三聲ㄐㄩˇ。" },
+        { id: "B05", pool: "B", type: "字音", stem: "「醞」釀已久", target: "醞", answer: "ㄩㄣˋ", distractors: ["ㄨㄣ", "ㄨㄣˋ", "ㄩㄣ"], tag: "一字多音", note: "正解ㄩㄣˋ（造酒發酵，比喻逐漸成熟）。干擾辨析：不可誤讀為ㄨㄣ（溫）。" },
+        { id: "B06", pool: "B", type: "字音", stem: "「璀」璨奪目", target: "璀", answer: "ㄘㄨㄟˇ", distractors: ["ㄘㄨㄟ", "ㄘㄨㄟˋ", "ㄗㄨㄟˇ"], tag: "成語典故字", note: "正解ㄘㄨㄟˇ（形容珠玉光彩鮮明）。干擾辨析：注意聲調為三聲，非一聲ㄘㄨㄟ（催）或四聲ㄘㄨㄟˋ（翠）。" },
+        { id: "B07", pool: "B", type: "字音", stem: "「懾」服人心", target: "懾", answer: "ㄓㄜˊ", distractors: ["ㄕㄜˋ", "ㄋㄧㄝˋ", "ㄓㄜˋ"], tag: "一字多音", note: "正解ㄓㄜˊ（因恐懼而屈服）。干擾辨析：常與「攝」影（ㄕㄜˋ）混淆；「聶」音ㄋㄧㄝˋ。" },
+        { id: "B08", pool: "B", type: "字音", stem: "「湍」急河流", target: "湍", answer: "ㄊㄨㄢ", distractors: ["ㄔㄨㄢˇ", "ㄉㄨㄢ", "ㄔㄨㄢ"], tag: "一字多音", note: "正解ㄊㄨㄢ（水流急促）。干擾辨析：形近字「喘」音ㄔㄨㄢˇ；「端」音ㄉㄨㄢ。" },
+        { id: "B09", pool: "B", type: "字音", stem: "「癖」好特殊", target: "癖", answer: "ㄆㄧˇ", distractors: ["ㄆㄧˋ", "ㄅㄧˋ", "ㄆㄧ"], tag: "一字多音", note: "正解ㄆㄧˇ（特別愛好）。潔癖、書癖皆讀ㄆㄧˇ。干擾辨析：「僻」靜音ㄆㄧˋ；「避」免音ㄅㄧˋ。" },
+        { id: "B10", pool: "B", type: "字音", stem: "「雋」秀才子", target: "雋", answer: "ㄐㄩㄣˋ", distractors: ["ㄐㄩㄢˋ", "ㄐㄩㄢˇ", "ㄗㄨㄣ"], tag: "一字多音", note: "正解ㄐㄩㄣˋ（通「俊」，才智出眾）。干擾辨析：「雋永」讀ㄐㄩㄢˋ，兩讀音為大考常客。" },
+        { id: "B11", pool: "B", type: "字音", stem: "「殷」紅血跡", target: "殷", answer: "ㄧㄢ", distractors: ["ㄧㄣ", "ㄧㄣˇ", "ㄧㄢˋ"], tag: "一字多音", note: "正解ㄧㄢ（帶黑的紅色）。干擾辨析：「殷勤」、「殷實」讀ㄧㄣ。" },
+        { id: "B12", pool: "B", type: "字音", stem: "「滂」沱大雨", target: "滂", answer: "ㄆㄤ", distractors: ["ㄆㄤˊ", "ㄅㄤˋ", "ㄆㄤˇ"], tag: "成語典故字", note: "正解ㄆㄤ（形容雨勢盛大）。干擾辨析：注意為一聲ㄆㄤ，不可誤讀為二聲ㄆㄤˊ（旁、龐）。" },
+        { id: "B13", pool: "B", type: "字音", stem: "「痙」攣抽筋", target: "痙", answer: "ㄐㄧㄥˋ", distractors: ["ㄐㄧㄥ", "ㄐㄧㄥˇ", "ㄎㄥ"], tag: "一字多音", note: "正解ㄐㄧㄥˋ（肌肉不自主收縮）。干擾辨析：不可誤讀為一聲ㄐㄧㄥ（經）或三聲ㄐㄧㄥˇ（頸）。" },
+        { id: "B14", pool: "B", type: "字音", stem: "「恪」守本分", target: "恪", answer: "ㄎㄜˋ", distractors: ["ㄍㄜˊ", "ㄌㄨㄛˋ", "ㄎㄜˇ"], tag: "一字多音", note: "正解ㄎㄜˋ（恭敬謹慎地遵守）。干擾辨析：形近字「格」音ㄍㄜˊ；「烙」印音ㄌㄠˋ。" },
+
+        // ==================== 模式 B：字形（13題） ====================
+        { id: "B15", pool: "B", type: "字形", stem: "「ㄍㄨˇ」惑人心", target: "蠱", answer: "蠱", distractors: ["鼓", "賈", "股"], tag: "形似錯別字", note: "正解「蠱」（用邪術或花言巧語迷惑人）。干擾辨析：不可誤寫為「鼓」惑（鼓動）。" },
+        { id: "B16", pool: "B", type: "字形", stem: "「ㄇㄛˋ」名其妙", target: "莫", answer: "莫", distractors: ["沒", "默", "末"], tag: "形似錯別字", note: "正解「莫」（沒有人）。「莫名其妙」即沒有人能說出其中奧妙，不可寫作「沒」。" },
+        { id: "B17", pool: "B", type: "字形", stem: "「ㄔㄨㄢ」流不息", target: "川", answer: "川", distractors: ["穿", "串", "傳"], tag: "形似錯別字", note: "正解「川」（河流）。像河水一樣流淌不停。干擾辨析：不可誤寫為「穿」流不息。" },
+        { id: "B18", pool: "B", type: "字形", stem: "「ㄇㄢˇ」不在乎", target: "滿", answer: "滿", distractors: ["蠻", "漫", "慢"], tag: "形似錯別字", note: "正解「滿」（全、完全）。干擾辨析：不可誤寫為「蠻」不在乎。" },
+        { id: "B19", pool: "B", type: "字形", stem: "「ㄐㄧㄢ」苦卓絕", target: "艱", answer: "艱", distractors: ["堅", "兼", "尖"], tag: "形似錯別字", note: "正解「艱」（艱難困苦）。干擾辨析：「堅」苦指堅忍刻苦，與「艱苦卓絕」搭配不同。" },
+        { id: "B20", pool: "B", type: "字形", stem: "「ㄧˇ」老賣老", target: "倚", answer: "倚", distractors: ["以", "已", "椅"], tag: "形似錯別字", note: "正解「倚」（依仗、憑藉）。干擾辨析：不可誤寫為「以」老賣老。" },
+        { id: "B21", pool: "B", type: "字形", stem: "「ㄌㄧˋ」精圖治", target: "勵", answer: "勵", distractors: ["厲", "歷", "立"], tag: "形似錯別字", note: "正解「勵」（振奮、勉勵）。干擾辨析：「再接再厲」、「變本加厲」用「厲」，「勵精圖治」用「勵」。" },
+        { id: "B22", pool: "B", type: "字形", stem: "「ㄏㄢˊ」辛茹苦", target: "含", answer: "含", distractors: ["涵", "寒", "函"], tag: "形似錯別字", note: "正解「含」（口裡含著）。忍受辛苦。干擾辨析：不可寫作「寒」或「涵」。" },
+        { id: "B23", pool: "B", type: "字形", stem: "「ㄐㄧㄝˊ」澤而漁", target: "竭", answer: "竭", distractors: ["結", "截", "節"], tag: "成語典故字", note: "正解「竭」（盡、乾涸）。把池水排乾捕魚，比喻不留後路。干擾辨析：「截」然不同用「截」。" },
+        { id: "B24", pool: "B", type: "字形", stem: "「ㄅㄢ」門弄斧", target: "班", answer: "班", distractors: ["搬", "斑", "般"], tag: "成語典故字", note: "正解「班」（指魯班）。在行家面前賣弄本領。干擾辨析：不可誤寫為「搬」門弄斧。" },
+        { id: "B25", pool: "B", type: "字形", stem: "「ㄧㄢˇ」旗息鼓", target: "偃", answer: "偃", distractors: ["掩", "演", "眼"], tag: "形似錯別字", note: "正解「偃」（放倒、停止）。放倒軍旗停止敲鼓。干擾辨析：不可誤寫為「掩」旗息鼓。" },
+        { id: "B26", pool: "B", type: "字形", stem: "「ㄐㄩㄝˊ」然不同", target: "截", answer: "截", distractors: ["決", "絕", "覺"], tag: "形似錯別字", note: "正解「截」（切斷、界線分明）。干擾辨析：不可誤寫為「絕」然不同。" },
+        { id: "B27", pool: "B", type: "字形", stem: "「ㄕˋ」目以待", target: "拭", answer: "拭", distractors: ["試", "式", "勢"], tag: "形似錯別字", note: "正解「拭」（擦拭）。擦亮眼睛殷切期待。干擾辨析：不可誤寫為「試」目以待。" },
+
+        // ==================== 模式 B：字義（13題） ====================
+        { id: "B28", pool: "B", type: "字義", stem: "「致」知格物", target: "致", answer: "獲得、達到", distractors: ["導致", "歸還", "精細"], tag: "古今異義", note: "正解「獲得、達到」。窮究事理以獲得知識。干擾辨析：「致意」為表達；「細致」為精細。" },
+        { id: "B29", pool: "B", type: "字義", stem: "「克」勤克儉", target: "克", answer: "能夠", distractors: ["戰勝", "限制", "重量單位"], tag: "古今異義", note: "正解「能夠」。文言文中「克」常作助動詞「能夠」解（如「鮮克有終」）。" },
+        { id: "B30", pool: "B", type: "字義", stem: "「鮮」為人知", target: "鮮", answer: "稀少", distractors: ["新鮮", "鮮明", "魚類"], tag: "一字多音", note: "正解「稀少」（音ㄒㄧㄢˇ）。如「寡廉鮮恥」、「屢見不鮮」。讀ㄒㄧㄢ時指新鮮。" },
+        { id: "B31", pool: "B", type: "字義", stem: "「苟」且偷安", target: "苟", answer: "隨便、馬虎", distractors: ["如果", "暫且", "誠實"], tag: "古今異義", note: "正解「隨便、馬虎」。干擾辨析：「苟富貴，無相忘」的「苟」意為如果。" },
+        { id: "B32", pool: "B", type: "字義", stem: "「悉」聽尊便", target: "悉", answer: "完全、全部", distractors: ["熟悉", "知曉", "仔細"], tag: "古今異義", note: "正解「完全、全部」。如〈桃花源記〉「悉如外人」亦為全部、都。" },
+        { id: "B33", pool: "B", type: "字義", stem: "「率」爾操觚", target: "率", answer: "輕率、隨意", distractors: ["帶領", "大致", "比率"], tag: "成語典故字", note: "正解「輕率、隨意」。指未經深思就隨意動筆。干擾辨析：「大率」意為大致。" },
+        { id: "B34", pool: "B", type: "字義", stem: "「詰」屈聱牙", target: "詰", answer: "彎曲", distractors: ["追問", "責備", "早晨"], tag: "成語典故字", note: "正解「彎曲」。「詰屈聱牙」形容文章艱澀難讀。干擾辨析：「詰問」為追問。" },
+        { id: "B35", pool: "B", type: "字義", stem: "「窮」兵黷武", target: "窮", answer: "竭盡、用盡", distractors: ["貧窮", "困窘", "偏僻"], tag: "古今異義", note: "正解「竭盡、用盡」。古文中「窮」多指盡、極（如「欲窮千里目」），少指貧窮。" },
+        { id: "B36", pool: "B", type: "字義", stem: "「絕」無僅有", target: "絕", answer: "極、完全", distractors: ["斷絕", "橫渡", "氣絕"], tag: "古今異義", note: "正解「極、完全」。干擾辨析：「絕江河」意為橫渡；「絕交」意為斷絕。" },
+        { id: "B37", pool: "B", type: "字義", stem: "「望」塵莫及", target: "望", answer: "遠看", distractors: ["盼望", "名望", "農曆十五"], tag: "古今異義", note: "正解「遠看」。遠望前方塵土卻追不上。干擾辨析：「既望」指農曆十六日。" },
+        { id: "B38", pool: "B", type: "字義", stem: "「負」荊請罪", target: "負", answer: "背著", distractors: ["違背", "失敗", "依仗"], tag: "成語典故字", note: "正解「背著」。廉頗背著荊條向藺相如認錯。干擾辨析：「負隅頑抗」意為依仗。" },
+        { id: "B39", pool: "B", type: "字義", stem: "「緣」木求魚", target: "緣", answer: "攀爬、沿著", distractors: ["緣分", "因為", "邊緣"], tag: "古今異義", note: "正解「攀爬、沿著」。語出《孟子》，如〈桃花源記〉「緣溪行」亦為沿著。" },
+        { id: "B40", pool: "B", type: "字義", stem: "「疾」風勁草", target: "疾", answer: "猛烈、急速", distractors: ["疾病", "痛恨", "妒忌"], tag: "古今異義", note: "正解「猛烈、急速」。干擾辨析：「疾惡如仇」意為痛恨；「疾首」意為頭痛。" }
+      ];
+
+      /* =========================================================
+         2. IndexedDB 永久儲存（含 LocalStorage 備援）
+         ========================================================= */
+      const DB_NAME = "GSAT_Chinese_Vocab_V2";
+      const DB_VERSION = 1;
+      const STORE_NAME = "kv";
+
+      function openDB() {
+        return new Promise((resolve, reject) => {
+          if (!window.indexedDB) return reject(new Error("No IndexedDB"));
+          const req = indexedDB.open(DB_NAME, DB_VERSION);
+          req.onupgradeneeded = (e) => {
+            const db = e.target.result;
+            if (!db.objectStoreNames.contains(STORE_NAME)) db.createObjectStore(STORE_NAME);
+          };
+          req.onsuccess = () => resolve(req.result);
+          req.onerror = () => reject(req.error);
+        });
+      }
+
+      async function storageGet(key) {
+        try {
+          const db = await openDB();
+          return await new Promise((resolve, reject) => {
+            const tx = db.transaction(STORE_NAME, "readonly");
+            const req = tx.objectStore(STORE_NAME).get(key);
+            req.onsuccess = () => resolve(req.result);
+            req.onerror = () => reject(req.error);
+          });
+        } catch {
+          const raw = localStorage.getItem("gsat_fb_" + key);
+          return raw ? JSON.parse(raw) : undefined;
+        }
+      }
+
+      async function storageSet(key, val) {
+        try {
+          const db = await openDB();
+          await new Promise((resolve, reject) => {
+            const tx = db.transaction(STORE_NAME, "readwrite");
+            tx.objectStore(STORE_NAME).put(val, key);
+            tx.oncomplete = () => resolve();
+            tx.onerror = () => reject(tx.error);
+          });
+        } catch {
+          try { localStorage.setItem("gsat_fb_" + key, JSON.stringify(val)); } catch {}
+        }
+      }
+
+      /* =========================================================
+         3. 應用程式狀態與考前 30 天 SM-2 演算法
+         ========================================================= */
+      const SM2_STEPS = [0, 1, 2, 4, 7, 14, 25];
+      const DAY_MS = 24 * 60 * 60 * 1000;
+
+      const state = {
+        questions: [],
+        progress: {},
+        mode: "A",
+        mixRatio: 70, // A 比例（80/70/60/50）
+        typeFilter: "ALL",
+        starOnly: false,
+        pace: 1.0,
+        theme: "dark",
+        todayStats: { date: "", done: 0, correct: 0 },
+        currentQ: null,
+        currentOptions: [],
+        answered: false,
+        bankPage: 1,
+        bankPageSize: 30
+      };
+
+      const $ = (id) => document.getElementById(id);
+
+      function getTodayStr() {
+        const d = new Date();
+        return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+      }
+
+      function getProg(id) {
+        if (!state.progress[id]) {
+          state.progress[id] = {
+            reps: 0, interval: 0, ease: 2.5, dueAt: 0,
+            starred: false, mastered: false, linkedToA: false,
+            wrongCount: 0, rightCount: 0
+          };
+        }
+        return state.progress[id];
+      }
+
+      function isInModeA(q) { return q.pool === "A" || getProg(q.id).linkedToA === true; }
+      function isInModeB(q) { return q.pool === "B"; }
+
+      function calcNextDays(prog, grade) {
+        if (grade === "Q") return 0;
+        let base = 1;
+        if (grade === "W") base = prog.interval > 0 ? Math.max(1, prog.interval * 1.2) : 1;
+        else if (grade === "E") base = SM2_STEPS[Math.min(prog.reps + 1, SM2_STEPS.length - 1)];
+        else if (grade === "R") base = Math.min(28, SM2_STEPS[Math.min(prog.reps + 2, SM2_STEPS.length - 1)] * 1.35);
+        return Math.max(0.5, Math.round(base * state.pace * 10) / 10);
+      }
+
+      function applySM2(id, grade) {
+        const p = getProg(id);
+        const now = Date.now();
+        const days = calcNextDays(p, grade);
+        if (grade === "Q") {
+          p.reps = 0; p.interval = 0; p.ease = Math.max(1.3, p.ease - 0.2); p.dueAt = now;
+        } else if (grade === "W") {
+          p.reps = Math.max(1, p.reps); p.interval = days; p.ease = Math.max(1.3, p.ease - 0.1); p.dueAt = now + days * DAY_MS;
+        } else if (grade === "E") {
+          p.reps += 1; p.interval = days; p.dueAt = now + days * DAY_MS;
+        } else if (grade === "R") {
+          p.reps += 2; p.interval = days; p.ease = Math.min(3.0, p.ease + 0.15); p.dueAt = now + days * DAY_MS;
+        }
+        saveAll();
+      }
+
+      /* =========================================================
+         4. 抽題引擎
+         ========================================================= */
+      function getFilteredPool(targetMode) {
+        return state.questions.filter((q) => {
+          const p = getProg(q.id);
+          if (p.mastered) return false;
+          if (state.typeFilter !== "ALL" && q.type !== state.typeFilter) return false;
+          if (state.starOnly && !p.starred && p.wrongCount === 0) return false;
+          if (targetMode === "A") return isInModeA(q);
+          if (targetMode === "B") return isInModeB(q);
+          return true;
+        });
+      }
+
+      function pickFromA(list) {
+        if (!list.length) return null;
+        const now = Date.now();
+        const due = [], fresh = [], scheduled = [];
+        for (const q of list) {
+          const p = getProg(q.id);
+          if (p.reps === 0 && p.dueAt === 0) fresh.push(q);
+          else if (p.dueAt <= now) due.push(q);
+          else scheduled.push(q);
+        }
+        let bucket = due.length ? due : (fresh.length ? fresh : scheduled);
+        if (bucket.length > 1 && state.currentQ) {
+          const f = bucket.filter((q) => q.id !== state.currentQ.id);
+          if (f.length) bucket = f;
+        }
+        return bucket[Math.floor(Math.random() * bucket.length)];
+      }
+
+      function pickFromB(list) {
+        if (!list.length) return null;
+        let bucket = list;
+        if (bucket.length > 1 && state.currentQ) {
+          const f = bucket.filter((q) => q.id !== state.currentQ.id);
+          if (f.length) bucket = f;
+        }
+        return bucket[Math.floor(Math.random() * bucket.length)];
+      }
+
+      function pickNextQuestion() {
+        if (state.mode === "A") return pickFromA(getFilteredPool("A"));
+        if (state.mode === "B") return pickFromB(getFilteredPool("B"));
+        const listA = getFilteredPool("A");
+        const listB = getFilteredPool("B");
+        if (listA.length && listB.length) {
+          return Math.random() * 100 < state.mixRatio ? pickFromA(listA) : pickFromB(listB);
+        }
+        return listA.length ? pickFromA(listA) : pickFromB(listB);
+      }
+
+      function shuffle(arr) {
+        const a = [...arr];
+        for (let i = a.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [a[i], a[j]] = [a[j], a[i]];
+        }
+        return a;
+      }
+
+      /* =========================================================
+         5. UI 渲染與互動
+         ========================================================= */
+      function showToast(msg) {
+        const t = $("toast");
+        t.textContent = msg;
+        t.classList.add("show");
+        clearTimeout(t._timer);
+        t._timer = setTimeout(() => t.classList.remove("show"), 2400);
+      }
+
+      function formatStemHTML(stem) {
+        return stem.replace(/「([^」]+)」/g, '「<span class="target-hl">$1</span>」');
+      }
+
+      function getHintText(type) {
+        if (type === "字音") return "選出『』內國字的正確讀音";
+        if (type === "字形") return "選出『』內注音對應的正確國字";
+        return "選出『』內國字在此語境的正確字義";
+      }
+
+      function updateMixRatioUI() {
+        const bRatio = 100 - state.mixRatio;
+        $("mixRatioBadge").textContent = `${state.mixRatio}/${bRatio}`;
+        $("mixCardDesc").textContent = `${state.mixRatio}% 精華遺忘曲線 + ${bRatio}% 大範圍盲測`;
+        $("mixRatioSelect").style.display = state.mode === "AB" ? "" : "none";
+      }
+
+      function updateDashboard() {
+        const countA = state.questions.filter((q) => isInModeA(q) && !getProg(q.id).mastered).length;
+        const countB = state.questions.filter((q) => isInModeB(q) && !getProg(q.id).mastered).length;
+        $("countModeA").textContent = `${countA} 題`;
+        $("countModeB").textContent = `${countB} 題`;
+
+        const activeList = state.mode === "A" ? getFilteredPool("A")
+          : state.mode === "B" ? getFilteredPool("B")
+          : getFilteredPool("AB");
+
+        const now = Date.now();
+        let due = 0, fresh = 0;
+        for (const q of activeList) {
+          const p = getProg(q.id);
+          if (p.reps === 0 && p.dueAt === 0) fresh++;
+          else if (p.dueAt <= now) due++;
+        }
+        $("statDue").textContent = due;
+        $("statNew").textContent = fresh;
+
+        if (state.todayStats.date !== getTodayStr()) {
+          state.todayStats = { date: getTodayStr(), done: 0, correct: 0 };
+        }
+        $("statToday").textContent = state.todayStats.done;
+        $("statAcc").textContent = state.todayStats.done > 0
+          ? `${Math.round((state.todayStats.correct / state.todayStats.done) * 100)}%`
+          : "--";
+      }
+
+      function updateSM2Hints(id) {
+        const p = getProg(id);
+        $("hintQ").textContent = "當日重測";
+        $("hintW").textContent = `${calcNextDays(p, "W")} 天後`;
+        $("hintE").textContent = `${calcNextDays(p, "E")} 天後`;
+        $("hintR").textContent = `${calcNextDays(p, "R")} 天後`;
+      }
+
+      function renderQuestion() {
+        updateDashboard();
+        const q = state.currentQ;
+        if (!q) {
+          $("quizCard").style.display = "none";
+          $("emptyQuiz").style.display = "block";
+          return;
+        }
+        $("quizCard").style.display = "block";
+        $("emptyQuiz").style.display = "none";
+        state.answered = false;
+
+        const p = getProg(q.id);
+        const now = Date.now();
+        let stateBadge = `<span class="badge badge-state-new">未測新題</span>`;
+        if (p.reps > 0 || p.dueAt > 0) {
+          stateBadge = p.dueAt <= now
+            ? `<span class="badge badge-state-due">待複習</span>`
+            : `<span class="badge badge-state-scheduled">已排程</span>`;
+        }
+        const poolText = q.pool === "A" ? "模式 A" : (p.linkedToA ? "模式 B → 已連動 A" : "模式 B");
+
+        $("quizBadges").innerHTML = `
+          <span class="badge badge-type-${q.type}">${q.type}</span>
+          <span class="badge badge-tag">${q.tag || "一字多音"}</span>
+          ${stateBadge}
+          <span class="badge badge-pool">${poolText}</span>
+        `;
+
+        $("btnStar").classList.toggle("starred", p.starred);
+        $("btnStar").textContent = p.starred ? "★ 已星號" : "☆ 星號";
+        $("btnMaster").classList.toggle("mastered", p.mastered);
+
+        $("questionHint").textContent = getHintText(q.type);
+        $("questionStem").innerHTML = formatStemHTML(q.stem);
+
+        const opts = shuffle([q.answer, ...q.distractors.slice(0, 3)]);
+        state.currentOptions = opts;
+
+        $("optionsGrid").innerHTML = opts.map((opt, idx) => `
+          <button class="option-btn" data-idx="${idx}">
+            <span class="keycap">${idx + 1}</span>
+            <span>${opt}</span>
+          </button>
+        `).join("");
+
+        document.querySelectorAll(".option-btn").forEach((btn) => {
+          btn.addEventListener("click", () => handleAnswer(Number(btn.dataset.idx)));
+        });
+
+        $("btnGiveUp").disabled = false;
+        $("revealPanel").classList.remove("show");
+        $("linkedNotice").style.display = "none";
+        document.querySelectorAll(".sm2-btn").forEach((b) => b.classList.remove("selected"));
+      }
+
+      function linkBToAIfNeeded(q) {
+        const p = getProg(q.id);
+        if (q.pool === "B" && !p.linkedToA) {
+          p.linkedToA = true;
+          $("linkedNotice").style.display = "inline-block";
+        }
+      }
+
+      function handleAnswer(selectedIdx, isGiveUp = false) {
+        if (state.answered || !state.currentQ) return;
+        state.answered = true;
+        $("btnGiveUp").disabled = true;
+
+        const q = state.currentQ;
+        const p = getProg(q.id);
+        const chosenVal = isGiveUp ? null : state.currentOptions[selectedIdx];
+        const isCorrect = !isGiveUp && chosenVal === q.answer;
+
+        document.querySelectorAll(".option-btn").forEach((btn, idx) => {
+          btn.disabled = true;
+          const val = state.currentOptions[idx];
+          if (val === q.answer) btn.classList.add("correct");
+          else if (!isGiveUp && idx === selectedIdx) btn.classList.add("wrong");
+        });
+
+        if (state.todayStats.date !== getTodayStr()) {
+          state.todayStats = { date: getTodayStr(), done: 0, correct: 0 };
+        }
+        state.todayStats.done += 1;
+        if (isCorrect) {
+          state.todayStats.correct += 1;
+          p.rightCount += 1;
+        } else {
+          p.wrongCount += 1;
+          p.starred = true;
+          linkBToAIfNeeded(q);
+        }
+
+        const defaultGrade = isCorrect ? "E" : "Q";
+        updateSM2Hints(q.id);
+        applySM2(q.id, defaultGrade);
+        document.querySelector(`.sm2-btn[data-grade="${defaultGrade}"]`).classList.add("selected");
+
+        $("btnStar").classList.toggle("starred", p.starred);
+        $("btnStar").textContent = p.starred ? "★ 已星號" : "☆ 星號";
+
+        $("analysisText").textContent = q.note || `正解為「${q.answer}」。`;
+        $("revealPanel").classList.add("show");
+        updateDashboard();
+      }
+
+      function nextQuestion() {
+        state.currentQ = pickNextQuestion();
+        renderQuestion();
+      }
+
+      /* =========================================================
+         6. 題庫總覽（表格分頁渲染）
+         ========================================================= */
+      function getBankFiltered() {
+        const kw = $("bankSearch").value.trim().toLowerCase();
+        const sFilter = $("bankStateFilter").value;
+        const tFilter = $("bankTypeFilter").value;
+        const tagFilter = $("bankTagFilter").value;
+        const now = Date.now();
+
+        return state.questions.filter((q) => {
+          const p = getProg(q.id);
+          if (sFilter === "MODE_A" && !isInModeA(q)) return false;
+          if (sFilter === "WRONG" && p.wrongCount === 0) return false;
+          if (sFilter === "STAR" && !p.starred) return false;
+          if (sFilter === "DUE" && (p.mastered || p.dueAt === 0 || p.dueAt > now)) return false;
+          if (sFilter === "MASTERED" && !p.mastered) return false;
+          if (tFilter !== "ALL" && q.type !== tFilter) return false;
+          if (tagFilter !== "ALL" && (q.tag || "自訂匯入") !== tagFilter) return false;
+          if (kw) {
+            const hay = `${q.stem} ${q.target} ${q.answer} ${q.tag} ${q.note}`.toLowerCase();
+            if (!hay.includes(kw)) return false;
+          }
+          return true;
+        });
+      }
+
+      function renderBankTable() {
+        const list = getBankFiltered();
+        const totalPages = Math.max(1, Math.ceil(list.length / state.bankPageSize));
+        if (state.bankPage > totalPages) state.bankPage = totalPages;
+        if (state.bankPage < 1) state.bankPage = 1;
+
+        const start = (state.bankPage - 1) * state.bankPageSize;
+        const slice = list.slice(start, start + state.bankPageSize);
+
+        $("bankCountText").textContent = `共 ${list.length} 筆`;
+        $("bankPageText").textContent = `${state.bankPage} / ${totalPages}`;
+        $("pageIndicator").textContent = `${state.bankPage} / ${totalPages}`;
+        $("prevPageBtn").disabled = state.bankPage <= 1;
+        $("nextPageBtn").disabled = state.bankPage >= totalPages;
+
+        const tbody = $("bankTableBody");
+        if (!slice.length) {
+          tbody.innerHTML = `<tr><td colspan="6" style="text-align:center;padding:30px;color:var(--text-sub);">找不到符合條件的題目</td></tr>`;
+          return;
+        }
+
+        const now = Date.now();
+        tbody.innerHTML = slice.map((q) => {
+          const p = getProg(q.id);
+          const poolLabel = q.pool === "A" ? "模式 A" : (p.linkedToA ? "模式 B→A" : "模式 B");
+          let statusHTML = `<span class="badge badge-state-new">未測新題</span>`;
+          if (p.mastered) statusHTML = `<span class="badge badge-state-scheduled">✓ 已精熟</span>`;
+          else if (p.reps > 0 || p.dueAt > 0) {
+            statusHTML = p.dueAt <= now
+              ? `<span class="badge badge-state-due">待複習</span>`
+              : `<span class="badge badge-state-scheduled">${Math.max(1, Math.ceil((p.dueAt - now) / DAY_MS))} 天後</span>`;
+          }
+
+          return `
+            <tr class="${p.mastered ? "is-mastered" : ""}">
+              <td>
+                <div class="tbl-stem">${formatStemHTML(q.stem)}</div>
+                <div class="tbl-target">目標字：${q.target || "-"}</div>
+              </td>
+              <td><span class="badge badge-type-${q.type}">${q.type}</span></td>
+              <td>
+                <div class="tbl-ans">正解：${q.answer}</div>
+                <div class="tbl-note">${q.note || "（無解析筆記）"}</div>
+              </td>
+              <td>
+                <div style="margin-bottom:4px;"><span class="badge badge-tag">${q.tag || "自訂匯入"}</span></div>
+                <span class="badge badge-pool">${poolLabel}</span>
+              </td>
+              <td>${statusHTML}</td>
+              <td style="white-space:nowrap;">
+                <button class="action-btn ${p.starred ? "starred" : ""}" data-act="star" data-id="${q.id}">${p.starred ? "★" : "☆"}</button>
+                <button class="action-btn ${p.mastered ? "mastered" : ""}" data-act="master" data-id="${q.id}">${p.mastered ? "還原" : "剔除"}</button>
+              </td>
+            </tr>
+          `;
+        }).join("");
+
+        tbody.querySelectorAll("button[data-act]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const id = btn.dataset.id;
+            const act = btn.dataset.act;
+            const q = state.questions.find((x) => x.id === id);
+            const p = getProg(id);
+            if (act === "star") {
+              p.starred = !p.starred;
+              if (p.starred && q && q.pool === "B") p.linkedToA = true;
+            } else if (act === "master") {
+              p.mastered = !p.mastered;
+              if (state.currentQ && state.currentQ.id === id && p.mastered) nextQuestion();
+            }
+            saveAll();
+            renderBankTable();
+            updateDashboard();
+          });
+        });
+      }
+
+      /* =========================================================
+         7. CSV 匯入、JSON 備份與進度代碼
+         ========================================================= */
+      function parseCSVLine(line, delimiter) {
+        const res = [];
+        let cur = "", inQuotes = false;
+        for (let i = 0; i < line.length; i++) {
+          const ch = line[i];
+          if (ch === '"') {
+            if (inQuotes && line[i + 1] === '"') { cur += '"'; i++; }
+            else inQuotes = !inQuotes;
+          } else if (ch === delimiter && !inQuotes) {
+            res.push(cur.trim()); cur = "";
+          } else cur += ch;
+        }
+        res.push(cur.trim());
+        return res;
+      }
+
+      function importCSVText(text, targetPool) {
+        const lines = text.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+        if (!lines.length) { showToast("沒有可匯入的內容"); return; }
+        let added = 0;
+        const ts = Date.now();
+        lines.forEach((line, idx) => {
+          const delim = line.includes("\t") ? "\t" : ",";
+          const cols = parseCSVLine(line, delim);
+          if (cols.length < 7) return;
+          const type = cols[0];
+          if (type === "題型" || !["字音", "字形", "字義"].includes(type)) return;
+          state.questions.push({
+            id: `C_${ts}_${idx}`,
+            pool: targetPool,
+            type,
+            stem: cols[1],
+            target: cols[2] || "",
+            answer: cols[3],
+            distractors: [cols[4], cols[5], cols[6]],
+            tag: cols[7] || "自訂匯入",
+            note: cols[8] || ""
+          });
+          added++;
+        });
+        if (added > 0) {
+          saveAll();
+          updateDashboard();
+          renderBankTable();
+          showToast(`成功匯入 ${added} 題至模式 ${targetPool}！`);
+        } else {
+          showToast("格式不符，請確認欄位順序與題型（字音/字形/字義）");
+        }
+      }
+
+      function downloadFile(filename, content, mime) {
+        const blob = new Blob([content], { type: mime });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url; a.download = filename; a.click();
+        URL.revokeObjectURL(url);
+      }
+
+      function encodeProgressCode() {
+        const payload = { p: state.progress, t: state.todayStats };
+        const json = JSON.stringify(payload);
+        return btoa(unescape(encodeURIComponent(json)));
+      }
+
+      function decodeProgressCode(code) {
+        const json = decodeURIComponent(escape(atob(code.trim())));
+        return JSON.parse(json);
+      }
+
+      /* =========================================================
+         8. 存檔與初始化
+         ========================================================= */
+      async function saveAll() {
+        try {
+          localStorage.setItem("gsat_ch_v2_cfg", JSON.stringify({
+            mode: state.mode, mixRatio: state.mixRatio, typeFilter: state.typeFilter,
+            starOnly: state.starOnly, pace: state.pace, theme: state.theme,
+            todayStats: state.todayStats
+          }));
+        } catch {}
+        await storageSet("questions", state.questions);
+        await storageSet("progress", state.progress);
+      }
+
+      function applyTheme(theme) {
+        state.theme = theme;
+        document.documentElement.setAttribute("data-theme", theme);
+        $("themeToggle").textContent = theme === "dark" ? "☀ 亮色" : "🌙 暗色";
+      }
+
+      async function init() {
+        try {
+          const cfg = JSON.parse(localStorage.getItem("gsat_ch_v2_cfg") || "{}");
+          if (cfg.mode) state.mode = cfg.mode;
+          if (cfg.mixRatio) state.mixRatio = Number(cfg.mixRatio);
+          if (cfg.typeFilter) state.typeFilter = cfg.typeFilter;
+          if (typeof cfg.starOnly === "boolean") state.starOnly = cfg.starOnly;
+          if (cfg.pace) state.pace = Number(cfg.pace);
+          if (cfg.theme) state.theme = cfg.theme;
+          if (cfg.todayStats) state.todayStats = cfg.todayStats;
+        } catch {}
+
+        const savedQ = await storageGet("questions");
+        const savedP = await storageGet("progress");
+        state.questions = Array.isArray(savedQ) && savedQ.length ? savedQ : JSON.parse(JSON.stringify(BUILTIN_QUESTIONS));
+        state.progress = savedP && typeof savedP === "object" ? savedP : {};
+
+        applyTheme(state.theme);
+        document.querySelectorAll(".mode-card").forEach((c) => c.classList.toggle("active", c.dataset.mode === state.mode));
+        $("mixRatioSelect").value = String(state.mixRatio);
+        updateMixRatioUI();
+        $("typeFilter").value = state.typeFilter;
+        $("starOnlyBtn").classList.toggle("active", state.starOnly);
+        $("paceSlider").value = state.pace.toFixed(2);
+        $("paceValue").textContent = `${state.pace.toFixed(2)}x`;
+
+        nextQuestion();
+        renderBankTable();
+      }
+
+      /* =========================================================
+         9. 事件綁定與鍵盤快捷鍵
+         ========================================================= */
+      function switchTab(tab) {
+        document.querySelectorAll(".nav-btn").forEach((b) => b.classList.toggle("active", b.dataset.tab === tab));
+        document.querySelectorAll(".tab-section").forEach((s) => s.classList.toggle("active", s.id === `tab-${tab}`));
+        if (tab === "bank") renderBankTable();
+      }
+
+      document.querySelectorAll(".nav-btn").forEach((btn) => {
+        btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+      });
+
+      $("themeToggle").addEventListener("click", () => {
+        applyTheme(state.theme === "dark" ? "light" : "dark");
+        saveAll();
+      });
+
+      document.querySelectorAll(".mode-card").forEach((card) => {
+        card.addEventListener("click", () => {
+          document.querySelectorAll(".mode-card").forEach((c) => c.classList.remove("active"));
+          card.classList.add("active");
+          state.mode = card.dataset.mode;
+          updateMixRatioUI();
+        });
+      });
+
+      $("mixRatioSelect").addEventListener("change", (e) => {
+        state.mixRatio = Number(e.target.value);
+        updateMixRatioUI();
+        saveAll();
+        if (state.mode === "AB") nextQuestion();
+      });
+
+      $("typeFilter").addEventListener("change", (e) => {
+        state.typeFilter = e.target.value;
+        saveAll();
+        nextQuestion();
+      });
+
+      $("starOnlyBtn").addEventListener("click", () => {
+        state.starOnly = !state.starOnly;
+        $("starOnlyBtn").classList.toggle("active", state.starOnly);
+        saveAll();
+        nextQuestion();
+      });
+
+      $("paceSlider").addEventListener("input", (e) => {
+        state.pace = parseFloat(e.target.value);
+        $("paceValue").textContent = `${state.pace.toFixed(2)}x`;
+        if (state.currentQ && state.answered) updateSM2Hints(state.currentQ.id);
+        saveAll();
+      });
+
+      $("btnStar").addEventListener("click", () => {
+        if (!state.currentQ) return;
+        const p = getProg(state.currentQ.id);
+        p.starred = !p.starred;
+        if (p.starred) linkBToAIfNeeded(state.currentQ);
+        $("btnStar").classList.toggle("starred", p.starred);
+        $("btnStar").textContent = p.starred ? "★ 已星號" : "☆ 星號";
+        saveAll();
+        updateDashboard();
+      });
+
+      $("btnMaster").addEventListener("click", () => {
+        if (!state.currentQ) return;
+        getProg(state.currentQ.id).mastered = true;
+        saveAll();
+        showToast("已剔除此題（可於題庫總覽還原）");
+        nextQuestion();
+      });
+
+      $("btnGiveUp").addEventListener("click", () => handleAnswer(-1, true));
+      $("btnNext").addEventListener("click", nextQuestion);
+
+      $("emptyShowAllBtn").addEventListener("click", () => {
+        state.starOnly = false;
+        state.typeFilter = "ALL";
+        $("starOnlyBtn").classList.remove("active");
+        $("typeFilter").value = "ALL";
+        saveAll();
+        nextQuestion();
+      });
+      $("emptyGoBankBtn").addEventListener("click", () => switchTab("bank"));
+
+      document.querySelectorAll(".sm2-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          if (!state.currentQ || !state.answered) return;
+          document.querySelectorAll(".sm2-btn").forEach((b) => b.classList.remove("selected"));
+          btn.classList.add("selected");
+          applySM2(state.currentQ.id, btn.dataset.grade);
+          showToast(`已更新排程（${btn.dataset.grade}）`);
+          updateDashboard();
+        });
+      });
+
+      ["bankSearch", "bankStateFilter", "bankTypeFilter", "bankTagFilter"].forEach((id) => {
+        $(id).addEventListener("input", () => { state.bankPage = 1; renderBankTable(); });
+      });
+      $("prevPageBtn").addEventListener("click", () => { state.bankPage--; renderBankTable(); });
+      $("nextPageBtn").addEventListener("click", () => { state.bankPage++; renderBankTable(); });
+
+      // 檔案拖曳與匯入
+      const dropZone = $("dropZone");
+      dropZone.addEventListener("click", () => $("csvFileInput").click());
+      dropZone.addEventListener("dragover", (e) => { e.preventDefault(); dropZone.classList.add("dragover"); });
+      dropZone.addEventListener("dragleave", () => dropZone.classList.remove("dragover"));
+      dropZone.addEventListener("drop", (e) => {
+        e.preventDefault();
+        dropZone.classList.remove("dragover");
+        const file = e.dataTransfer.files[0];
+        if (file) readCsvFile(file);
+      });
+
+      function readCsvFile(file) {
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          $("csvTextarea").value = ev.target.result;
+          showToast(`已載入檔案：${file.name}`);
+        };
+        reader.readAsText(file, "UTF-8");
+      }
+
+      $("csvFileInput").addEventListener("change", (e) => {
+        if (e.target.files[0]) readCsvFile(e.target.files[0]);
+        e.target.value = "";
+      });
+
+      $("downloadCsvTplBtn").addEventListener("click", () => {
+        const tpl = "\uFEFF題型,題目詞語,目標字,正解,干擾1,干擾2,干擾3,考點標籤,解析筆記\n"
+          + "字音,「怙」惡不悛,怙,ㄏㄨˋ,ㄍㄨˇ,ㄍㄨˋ,ㄎㄨˋ,一字多音,「怙」音ㄏㄨˋ，意為依仗、憑藉。\n"
+          + "字形,名列前「ㄇㄠˊ」,茅,茅,矛,袤,楙,形似錯別字,古代行軍前鋒舉茅草為旗，比喻名次列在前頭。\n"
+          + "字義,不「期」而遇,期,約定,期望,期限,滿一年,古今異義,沒有事先約定卻碰巧相遇。\n";
+        downloadFile("GSAT_國文形音義_範例.csv", tpl, "text/csv;charset=utf-8;");
+      });
+
+      $("importCsvBtn").addEventListener("click", () => {
+        importCSVText($("csvTextarea").value, $("importTargetPool").value);
+      });
+
+      // 備份與進度代碼
+      $("exportJsonBtn").addEventListener("click", () => {
+        const payload = { version: 2, exportedAt: new Date().toISOString(), questions: state.questions, progress: state.progress, todayStats: state.todayStats };
+        downloadFile(`GSAT_國文完整備份_${getTodayStr()}.json`, JSON.stringify(payload, null, 2), "application/json");
+        showToast("已下載完整備份 (.json)");
+      });
+
+      $("genCodeBtn").addEventListener("click", () => {
+        $("progressCodeArea").value = encodeProgressCode();
+        showToast("已產生進度代碼");
+      });
+
+      $("copyCodeBtn").addEventListener("click", async () => {
+        const val = $("progressCodeArea").value.trim();
+        if (!val) { showToast("請先產生進度代碼"); return; }
+        try { await navigator.clipboard.writeText(val); showToast("已複製進度代碼"); }
+        catch { $("progressCodeArea").select(); document.execCommand("copy"); showToast("已複製進度代碼"); }
+      });
+
+      $("applyCodeBtn").addEventListener("click", async () => {
+        const val = $("progressCodeArea").value.trim();
+        if (!val) { showToast("請先貼上進度代碼"); return; }
+        try {
+          const data = decodeProgressCode(val);
+          if (data.p && typeof data.p === "object") state.progress = data.p;
+          if (data.t) state.todayStats = data.t;
+          await saveAll();
+          nextQuestion();
+          renderBankTable();
+          showToast("進度代碼套用成功！");
+        } catch {
+          showToast("進度代碼格式無效");
+        }
+      });
+
+      $("importJsonInput").addEventListener("change", (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = async (ev) => {
+          try {
+            const data = JSON.parse(ev.target.result);
+            if (!Array.isArray(data.questions)) throw new Error();
+            state.questions = data.questions;
+            state.progress = data.progress || {};
+            if (data.todayStats) state.todayStats = data.todayStats;
+            await saveAll();
+            nextQuestion();
+            renderBankTable();
+            showToast(`還原成功（共 ${state.questions.length} 題）`);
+          } catch {
+            showToast("備份檔格式無效");
+          }
+        };
+        reader.readAsText(file, "UTF-8");
+        e.target.value = "";
+      });
+
+      $("resetProgressBtn").addEventListener("click", async () => {
+        if (!confirm("確定要重置全部學習進度、星號與排程嗎？")) return;
+        state.progress = {};
+        state.todayStats = { date: getTodayStr(), done: 0, correct: 0 };
+        await saveAll();
+        nextQuestion();
+        renderBankTable();
+        showToast("已重置全部學習進度");
+      });
+
+      // 全鍵盤快捷鍵（無語音版，輸入框自動停用）
+      document.addEventListener("keydown", (e) => {
+        const tag = document.activeElement ? document.activeElement.tagName : "";
+        if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+        if (!$("tab-quiz").classList.contains("active")) return;
+
+        const key = e.key.toLowerCase();
+        if (!state.answered) {
+          if (["1", "2", "3", "4"].includes(key)) {
+            e.preventDefault();
+            handleAnswer(Number(key) - 1);
+          } else if (key === "0" || key === "x") {
+            e.preventDefault();
+            handleAnswer(-1, true);
+          }
+        } else {
+          if (key === "enter") {
+            e.preventDefault();
+            nextQuestion();
+          } else if (["q", "w", "e", "r"].includes(key)) {
+            e.preventDefault();
+            const grade = key.toUpperCase();
+            document.querySelectorAll(".sm2-btn").forEach((b) => b.classList.remove("selected"));
+            const btn = document.querySelector(`.sm2-btn[data-grade="${grade}"]`);
+            if (btn) btn.classList.add("selected");
+            if (state.currentQ) {
+              applySM2(state.currentQ.id, grade);
+              showToast(`已更新排程（${grade}）`);
+              updateDashboard();
+            }
+          }
+        }
+
+        if (key === "s" && state.currentQ) {
+          e.preventDefault();
+          $("btnStar").click();
+        }
+      });
+
+      init();
+    });
+  </script>
+</body>
+</html>
