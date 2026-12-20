@@ -1602,32 +1602,59 @@
       function importCSVText(text, targetPool) {
         const lines = text.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
         if (!lines.length) { showToast("沒有可匯入的內容"); return; }
+
+        // 建立現有題庫的唯一鍵集合（題型｜題目詞語｜正解）
+        const existingKeys = new Set(
+          state.questions.map((q) => `${q.type}|${q.stem.trim()}|${q.answer.trim()}`)
+        );
+
         let added = 0;
+        let skipped = 0;
         const ts = Date.now();
+
         lines.forEach((line, idx) => {
           const delim = line.includes("\t") ? "\t" : ",";
           const cols = parseCSVLine(line, delim);
           if (cols.length < 7) return;
+
           const type = cols[0];
           if (type === "題型" || !["字音", "字形", "字義"].includes(type)) return;
+
+          const stem = cols[1];
+          const answer = cols[3];
+          const key = `${type}|${stem}|${answer}`;
+
+          // 若已存在或同批資料內重複，直接略過
+          if (existingKeys.has(key)) {
+            skipped++;
+            return;
+          }
+
+          existingKeys.add(key);
           state.questions.push({
             id: `C_${ts}_${idx}`,
             pool: targetPool,
             type,
-            stem: cols[1],
+            stem,
             target: cols[2] || "",
-            answer: cols[3],
+            answer,
             distractors: [cols[4], cols[5], cols[6]],
             tag: cols[7] || "自訂匯入",
             note: cols[8] || ""
           });
           added++;
         });
+
         if (added > 0) {
           saveAll();
           updateDashboard();
           renderBankTable();
-          showToast(`成功匯入 ${added} 題至模式 ${targetPool}！`);
+          const msg = skipped > 0
+            ? `成功匯入 ${added} 題至模式 ${targetPool}（已排除 ${skipped} 題重複）`
+            : `成功匯入 ${added} 題至模式 ${targetPool}！`;
+          showToast(msg);
+        } else if (skipped > 0) {
+          showToast(`全部 ${skipped} 題皆為重複題目，未新增任何資料`);
         } else {
           showToast("格式不符，請確認欄位順序與題型（字音/字形/字義）");
         }
